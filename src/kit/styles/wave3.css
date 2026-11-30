@@ -1,0 +1,34 @@
+/* MGC Glass · wave3.css — группы кнопок, поле с приставкой, таблица с листалкой. */
+
+.mg-toggle{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:36px;padding:0 12px;border:1px solid var(--mg-line);border-radius:var(--mg-r-sm);
+  background:transparent;color:var(--mg-sub);font:inherit;cursor:pointer;
+}
+.mg-toggle:hover{color:var(--mg-ink)}
+.mg-toggle[aria-pressed="true"]{background:var(--mg-press);color:var(--mg-ink);border-color:var(--mg-line-strong)}
+
+.mg-togglegroup{display:inline-flex;padding:3px;gap:2px;border:1px solid var(--mg-line);border-radius:var(--mg-r-md);background:var(--mg-field)}
+.mg-togglegroup .mg-toggle{border:0;background:transparent}
+.mg-togglegroup .mg-toggle[aria-pressed="true"]{background:var(--mg-raise);color:var(--mg-raise-ink)}
+
+.mg-btngroup{display:inline-flex}
+.mg-btngroup>.mg-btn{border-radius:0}
+.mg-btngroup>.mg-btn:first-child{border-start-start-radius:var(--mg-r-sm);border-end-start-radius:var(--mg-r-sm)}
+.mg-btngroup>.mg-btn:last-child{border-start-end-radius:var(--mg-r-sm);border-end-end-radius:var(--mg-r-sm)}
+.mg-btngroup>.mg-btn+.mg-btn{margin-left:-1px}
+
+.mg-inputgroup{display:flex;align-items:stretch;max-width:360px}
+.mg-inputgroup .mg-input{border-radius:0;min-width:0}
+.mg-inputgroup__addon{
+  display:inline-flex;align-items:center;padding:0 12px;white-space:nowrap;
+  background:var(--mg-field);border:1px solid var(--mg-line);color:var(--mg-sub);
+}
+.mg-inputgroup__addon:first-child{border-start-start-radius:var(--mg-r-sm);border-end-start-radius:var(--mg-r-sm);border-right:0}
+.mg-inputgroup__addon:last-child{border-start-end-radius:var(--mg-r-sm);border-end-end-radius:var(--mg-r-sm);border-left:0}
+.mg-inputgroup .mg-input:first-child{border-start-start-radius:var(--mg-r-sm);border-end-start-radius:var(--mg-r-sm)}
+.mg-inputgroup .mg-input:last-child{border-start-end-radius:var(--mg-r-sm);border-end-end-radius:var(--mg-r-sm)}
+
+.mg-tablebar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.mg-tablebar .mg-input{max-width:240px}
+.mg-table-pager{display:flex;align-items:center;gap:8px;color:var(--mg-sub);font-size:var(--mg-fs-sm)}

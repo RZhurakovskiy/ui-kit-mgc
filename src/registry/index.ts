@@ -10,6 +10,7 @@ import './components-data';
 import './components-nav-overlays';
 import './components-app';
 import './components-wave2';
+import './components-wave3';
 import './blocks';
 import './stubs';
 
