@@ -108,7 +108,7 @@ const tab = (id: string, label: string) => `<button type="button" data-usage-tab
 const panel = (id: string, body: string) => `<div data-usage-panel="${id}"${id === 'html' ? '' : ' hidden'}>${body}</div>`;
 
 /** Раздел «Использование» для страницы компонента или блока. */
-export function usageSection(page: { usage?: string; examples?: { html?: string }[]; api?: unknown; html?: string }): string {
+export function usageSection(page: { usage?: string; examples?: { html?: string }[]; api?: unknown; html?: string; [key: string]: unknown }): string {
   const raw = String(page.usage || page.examples?.[0]?.html || page.html || '').trim();
   if (!raw) return '';
   const htmlSource = stripScripts(raw);

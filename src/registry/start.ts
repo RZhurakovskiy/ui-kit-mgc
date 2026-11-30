@@ -7,7 +7,7 @@ import { logoSvg } from '../kit/logo/logo';
 
   /* ===================== Введение ===================== */
   D.add({
-    id: 'intro', type: 'doc', group: 'Начало работы', title: 'Введение', route: '/', wide: true, order: 0,
+    id: 'intro', type: 'doc', group: 'Начало работы', title: 'Введение', route: '/docs/introduction', wide: true, order: 0,
     render() {
       const comps = D.pages.filter((p) => p.type === 'component').length;
       const blocks = D.pages.filter((p) => p.type === 'block').length;

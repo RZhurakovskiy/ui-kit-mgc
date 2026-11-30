@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { DOCS } from '@/registry';
 import { renderNotFound, renderPage } from '@/registry/render';
 import { loadMG } from '@/kit/runtime/load';
+import { LandingFx } from './LandingFx';
 
 /**
  * Страница документации. HTML собирается из реестра и отдаётся уже на сервере,
@@ -66,14 +67,17 @@ export function PageView({ route }: { route: string }) {
   }, [route, page]);
 
   return (
-    <article
-      key={route}
-      ref={ref}
-      className="dx-page dx-in"
-      id="dx-page"
-      tabIndex={-1}
-      data-wide={page?.wide ? '' : undefined}
-      dangerouslySetInnerHTML={{ __html: html }}
-    />
+    <>
+      <article
+        key={route}
+        ref={ref}
+        className="dx-page dx-in"
+        id="dx-page"
+        tabIndex={-1}
+        data-wide={page?.wide ? '' : undefined}
+        dangerouslySetInnerHTML={{ __html: html }}
+      />
+      {page?.fx ? <LandingFx route={route} /> : null}
+    </>
   );
 }

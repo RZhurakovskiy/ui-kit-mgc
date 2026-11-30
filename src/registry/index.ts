@@ -1,6 +1,7 @@
 /* Единая точка входа реестра: порядок импортов = порядок страниц внутри группы. */
 import { DOCS } from './registry';
 import './start';
+import './landing';
 import './install';
 import './vue';
 import './logo';

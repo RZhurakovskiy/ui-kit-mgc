@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 
 import '@/kit/styles/index.css';
 import '@/styles/docs.css';
+import '@/styles/landing.css';
 
 import { MGSprite } from '@/kit/react/MGSprite';
 import { ThemeScript } from '@/kit/react/ThemeScript';

@@ -37,7 +37,7 @@ const apiTable = (rows: string[][], head: string[]) =>
   `<div class="dx-api mg-glass-1"><div class="mg-table-wrap"><table><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
 
 function pager(p: Page): string {
-  const list = DOCS.sorted();
+  const list = DOCS.sorted().filter((q) => !q.skipNav);
   const i = list.indexOf(p);
   const prev = list[i - 1];
   const next = list[i + 1];
