@@ -200,7 +200,7 @@ D.add({
   keywords: 'подключение react next typescript npm копирование kit',
   render() {
     return `
-    ${head('Установка', 'Как подключить MGC Glass к существующему проекту на React, Next.js, Vue 3 или Vue 2. Кит копируется в проект папкой, как в shadcn/ui, и не тянет за собой зависимостей.')}
+    ${head('Установка', 'Как подключить MGC-UI к существующему проекту на React, Next.js, Vue 3 или Vue 2. Кит копируется в проект папкой, как в shadcn/ui, и не тянет за собой зависимостей.')}
     <div class="dx-prose">
       ${H2('framework', 'Выберите фреймворк')}
       <div data-mg="tabs">

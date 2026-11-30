@@ -38,10 +38,15 @@ export const DOCS = {
     list.forEach((p) => {
       const route = p.route || (p.type === 'component' ? '/components/' + p.id : p.type === 'block' ? '/blocks/' + p.id : '/docs/' + p.id);
       const page = { ...p, route } as Page;
-      // повторное выполнение модуля (HMR в dev) заменяет страницу, а не дублирует её
-      const i = DOCS.pages.findIndex((x) => x.route === route);
-      if (i >= 0) DOCS.pages[i] = page;
+      // Повтор модуля (HMR) заменяет страницу. Ищем по id: маршрут мог смениться,
+      // и старая запись иначе остаётся в меню второй копией.
+      const same = DOCS.pages.findIndex((x) => x.id === page.id && x.type === page.type);
+      if (same >= 0) DOCS.pages[same] = page;
       else DOCS.pages.push(page);
+      for (let i = DOCS.pages.length - 1; i >= 0; i--) {
+        const x = DOCS.pages[i];
+        if (x !== page && (x.route === page.route || (x.id === page.id && x.type === page.type))) DOCS.pages.splice(i, 1);
+      }
     });
   },
   byRoute(r: string): Page | undefined {

@@ -5,7 +5,7 @@ let ready: Promise<MGRuntime> | null = null;
 
 export function loadMG(): Promise<MGRuntime> {
   if (typeof window === 'undefined') {
-    return Promise.reject(new Error('MGC Glass: поведение кита доступно только в браузере'));
+    return Promise.reject(new Error('MGC-UI: поведение кита доступно только в браузере'));
   }
   if (!ready) {
     ready = import('./core')

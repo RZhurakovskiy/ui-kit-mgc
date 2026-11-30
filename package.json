@@ -2,7 +2,7 @@
   "name": "mgc-glass",
   "version": "0.1.0",
   "private": true,
-  "description": "MGC Glass — UI-кит для MES со стеклянной эстетикой. Документация на Next.js.",
+  "description": "MGC-UI — набор интерфейса для MES со стеклянной эстетикой. Документация на Next.js.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

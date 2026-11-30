@@ -83,9 +83,9 @@ export function Shell({ children }: { children: ReactNode }) {
         <button className="mg-btn mg-btn--ghost mg-btn--icon dx-burger" id="dx-burger" type="button" aria-label="Меню навигации" onClick={() => setSideOpen((v) => !v)}>
           <Icon name="menu" />
         </button>
-        <Link className="dx-brand" href="/" aria-label="MGC Glass — на главную">
+        <Link className="dx-brand" href="/" aria-label="MGC-UI — на главную">
           <Logo variant="horizontal" height={18} />
-          <span className="dx-brand__name">Glass</span> <small>v0.1</small>
+          <span className="dx-brand__name">UI</span> <small>v0.1</small>
         </Link>
         <nav className="dx-nav" aria-label="Основная навигация">
           {NAV.map((n) => (

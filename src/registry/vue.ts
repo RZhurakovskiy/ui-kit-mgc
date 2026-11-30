@@ -172,7 +172,7 @@ D.add({
   keywords: 'vue 3 vite nuxt composition options api plugin composable usetheme mgplugin vuetify vue-tsc',
   render() {
     return `
-    ${head('Vue 3', 'Подключение MGC Glass к проекту на Vue 3: плагин, composables для Composition API, глобальный $mg для Options API, Nuxt 3 и Vuetify.')}
+    ${head('Vue 3', 'Подключение MGC-UI к проекту на Vue 3: плагин, composables для Composition API, глобальный $mg для Options API, Nuxt 3 и Vuetify.')}
     <div class="dx-prose">
       ${H2('podklyuchenie', 'Подключение за четыре шага')}
       <ol class="dx-steps">

@@ -14,7 +14,7 @@ import { logoSvg } from '../kit/logo/logo';
       return `
       <div class="dx-hero">
         <div class="dx-hero__logo">${logoSvg('horizontal', { height: 40 })}</div>
-        <h1>MGC Glass</h1>
+        <h1>MGC-UI</h1>
         <p class="dx-lead">Интерфейсы для цеха со стеклянной глубиной в духе Apple и читаемостью промышленного терминала. Стили и поведение кита работают на любой странице, документация собрана на Next.js.</p>
         <div class="dx-cta">
           <a class="mg-btn mg-btn--primary mg-btn--lg" href="/docs/installation">Начать ${ic('arrow-right')}</a>

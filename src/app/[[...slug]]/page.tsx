@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params;
   const page = DOCS.byRoute(toRoute(slug));
   if (!page) return {};
-  return { title: page.route === '/' ? 'MGC Glass · UI-кит для MES' : page.title };
+  return { title: page.route === '/' ? 'MGC-UI · набор для MES' : page.title };
 }
 
 export default async function Page({ params }: { params: Promise<Params> }) {

@@ -9,7 +9,7 @@ import { ThemeScript } from '@/kit/react/ThemeScript';
 import { Shell } from '@/components/Shell';
 
 export const metadata: Metadata = {
-  title: { default: 'MGC Glass · UI-кит для MES', template: '%s · MGC Glass' },
+  title: { default: 'MGC-UI · набор для MES', template: '%s · MGC-UI' },
   description: 'Дизайн-система производственных интерфейсов MES со стеклянной эстетикой.',
 };
 
