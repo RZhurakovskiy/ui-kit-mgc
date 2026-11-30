@@ -211,7 +211,7 @@
       this.panel.setAttribute('popover', 'manual');
       this.panel.id = this.panel.id || MG.uid('hc');
       this.trigger.setAttribute('aria-describedby', this.panel.id);
-      const openAfter = +this.el.dataset.delay || 320;
+      const openAfter = this.el.dataset.delay === undefined ? 320 : +this.el.dataset.delay;
       const show = () => { clearTimeout(this.t); this.t = setTimeout(() => this.open(), openAfter); };
       const hide = () => { clearTimeout(this.t); this.t = setTimeout(() => this.close(), 180); };
       [this.trigger, this.panel].forEach((n) => {
