@@ -291,8 +291,11 @@
   .dx-search{width:36px;padding:0;justify-content:center}
   .dx-burger{display:inline-flex}
   .dx-side{
-    position:fixed;z-index:var(--mg-z-overlay);top:var(--dx-top);left:0;bottom:0;width:min(300px,86vw);height:auto;margin:0;padding:var(--mg-s4);
-    background:var(--mg-glass-3);-webkit-backdrop-filter:blur(var(--mg-blur-3)) saturate(var(--mg-sat));backdrop-filter:blur(var(--mg-blur-3)) saturate(var(--mg-sat));
+    position:fixed;z-index:var(--mg-z-overlay);top:var(--dx-top);left:0;bottom:auto;width:min(300px,86vw);
+    height:calc(100dvh - var(--dx-top));max-height:calc(100dvh - var(--dx-top));
+    margin:0;padding:var(--mg-s4);padding-bottom:calc(var(--mg-s6) + env(safe-area-inset-bottom));
+    overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+    background:var(--mg-bg-solid);
     border-right:1px solid var(--mg-edge);transform:translateX(-102%);transition:transform .4s var(--mg-ease);
   }
   .dx-side[data-open]{transform:none}

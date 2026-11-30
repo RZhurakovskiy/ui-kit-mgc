@@ -62,7 +62,7 @@
 
 /* Узкий экран: меню становится выезжающей панелью, если задан data-responsive */
 @media (max-width:767px){
-  .mg-sidebar[data-responsive]{position:fixed;z-index:var(--mg-z-overlay);inset:8px auto 8px 8px;height:auto;width:min(300px,calc(100vw - 16px));transform:translateX(calc(-100% - 16px));transition:transform .42s var(--mg-ease);visibility:hidden}
+  .mg-sidebar[data-responsive]{position:fixed;z-index:var(--mg-z-overlay);inset:8px auto 8px 8px;height:calc(100dvh - 16px);max-height:calc(100dvh - 16px);width:min(300px,calc(100vw - 16px));transform:translateX(calc(-100% - 16px));transition:transform .42s var(--mg-ease);visibility:hidden}
   .mg-sidebar[data-responsive][data-open]{transform:none;visibility:visible}
   .mg-sidebar[data-responsive][data-collapsed="true"]{--_w:min(300px,calc(100vw - 16px))}
   .mg-sidebar[data-responsive] .mg-sidebar__scrim{display:block;position:fixed;inset:0;z-index:-1;background:var(--mg-scrim,rgba(6,6,8,.52));opacity:0;pointer-events:none;transition:opacity .3s}
@@ -101,7 +101,7 @@
 .mg-navbar__panel a:hover,.mg-navbar__panel a:focus-visible,.mg-navbar__drawer a:hover{background:var(--mg-hover);outline:none}
 .mg-navbar__panel a span,.mg-navbar__drawer a span{color:var(--mg-sub);font-size:var(--mg-fs-sm);font-weight:400}
 .mg-navbar__panel .mg-navbar__label,.mg-navbar__drawer .mg-navbar__label{padding:10px 12px 4px;font-size:var(--mg-fs-xs);color:var(--mg-faint)}
-.mg-navbar__drawer{width:min(320px,100vw);max-width:none;height:100dvh;max-height:none;margin:0;padding:var(--mg-s4);border-radius:0}
+.mg-navbar__drawer{width:min(320px,100vw);max-width:none;height:100dvh;max-height:none;margin:0;padding:var(--mg-s4);border-radius:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .mg-navbar__drawer [data-navbar-sub]{display:flex;width:100%;align-items:center;justify-content:space-between}
 .mg-navbar__sub{display:grid;padding-left:12px}
 @media (max-width:767px){
