@@ -15,7 +15,16 @@ npm run build    # статическая сборка, все страницы 
 1. Залейте репозиторий на GitHub, GitLab или Bitbucket.
 2. Vercel → Add New Project → выберите репозиторий.
 3. Если `mgc-glass` лежит внутри репозитория, укажите **Root Directory** = `mgc-glass`.
-4. Framework Preset определится сам (Next.js). Команды сборки менять не нужно.
+4. Framework Preset определится сам (Next.js). Команды сборки менять не нужно. Корень репозитория и есть сайт, Root Directory оставляйте пустым.
+
+## Публикация на GitHub Pages
+
+Сайт проекта откроется по адресу `https://rzhurakovskiy.github.io/ui-kit-mgc/`. Сборка Vercel при этом не меняется.
+
+1. В репозитории: Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+2. Пуш в `main` сам запускает workflow `.github/workflows/pages.yml`: команда `npm run build:pages` кладёт статику в `out/`, Actions публикует её.
+
+Локально то же самое: `npm run build:pages`.
 
 ## Структура
 

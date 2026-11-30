@@ -2,6 +2,7 @@
 import { DOCS, type Page } from './index';
 import { ic, esc } from '../kit/util';
 import { usageSection } from './snippets';
+import { withBase } from '../basePath';
 
 let seq = 0;
 const nextId = (p: string) => `${p}-${++seq}`;
@@ -78,13 +79,12 @@ function renderBlock(p: Page): string {
 }
 
 export function renderNotFound(): string {
-  return `<div class="mg-empty"><div class="mg-empty__icon">${ic('search')}</div><div class="mg-empty__title">Страница не найдена</div><p class="mg-empty__desc">Такого адреса нет в документации. Откройте поиск или вернитесь на главную.</p><a class="mg-btn mg-btn--primary" href="/">На главную</a></div>`;
+  return withBase(`<div class="mg-empty"><div class="mg-empty__icon">${ic('search')}</div><div class="mg-empty__title">Страница не найдена</div><p class="mg-empty__desc">Такого адреса нет в документации. Откройте поиск или вернитесь на главную.</p><a class="mg-btn mg-btn--primary" href="/">На главную</a></div>`);
 }
 
 /** HTML страницы по её описанию. */
 export function renderPage(p: Page): string {
   seq = 0; // детерминированные id: сервер и клиент дают одинаковую разметку
-  if (p.type === 'component') return renderComponent(p);
-  if (p.type === 'block') return renderBlock(p);
-  return p.render();
+  const html = p.type === 'component' ? renderComponent(p) : p.type === 'block' ? renderBlock(p) : p.render();
+  return withBase(html);
 }

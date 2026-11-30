@@ -8,6 +8,7 @@ import { Logo } from '@/kit';
 import { ThemeMenu } from './ThemeMenu';
 import { Palette } from './Palette';
 import { Toc } from './Toc';
+import { siteBase } from '@/basePath';
 
 const Icon = ({ name }: { name: string }) => (
   <svg className="mg-ic" aria-hidden="true"><use href={`#i-${name}`} /></svg>
@@ -20,6 +21,12 @@ const NAV = [
   { key: 'examples', href: '/examples', label: 'Примеры' },
   { key: 'themes', href: '/docs/theming', label: 'Темы' },
 ];
+
+function appHref(href: string) {
+  const base = siteBase();
+  if (base && (href === base || href.startsWith(base + '/'))) return href.slice(base.length) || '/';
+  return href;
+}
 
 function sectionOf(path: string) {
   if (path.startsWith('/components')) return 'components';
@@ -56,7 +63,7 @@ export function Shell({ children }: { children: ReactNode }) {
       const a = t.closest<HTMLAnchorElement>('#dx-page a[href^="/"]');
       if (a && !a.target && !a.hasAttribute('download')) {
         e.preventDefault();
-        router.push(a.getAttribute('href') || '/');
+        router.push(appHref(a.getAttribute('href') || '/'));
       }
     };
     document.addEventListener('click', onClick);
