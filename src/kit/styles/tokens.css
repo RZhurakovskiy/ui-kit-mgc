@@ -1,0 +1,136 @@
+/* ==========================================================================
+   MGC Glass · tokens.css
+   Дизайн-токены. Всё остальное в ките читает значения только отсюда.
+   Темы:  выбор system | light | dark; на <html> data-theme всегда light или dark (system определяется по ОС)
+   Плотность: [data-density="comfortable" | "compact" | "terminal"]
+   ========================================================================== */
+
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url("/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url("/fonts/ibm-plex-sans-cyrillic-400-normal.woff2") format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"IBM Plex Sans";font-weight:500;font-display:swap;src:url("/fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans";font-weight:500;font-display:swap;src:url("/fonts/ibm-plex-sans-cyrillic-500-normal.woff2") format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"IBM Plex Sans";font-weight:600;font-display:swap;src:url("/fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans";font-weight:600;font-display:swap;src:url("/fonts/ibm-plex-sans-cyrillic-600-normal.woff2") format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url("/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url("/fonts/ibm-plex-mono-cyrillic-400-normal.woff2") format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"IBM Plex Mono";font-weight:500;font-display:swap;src:url("/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Mono";font-weight:500;font-display:swap;src:url("/fonts/ibm-plex-mono-cyrillic-500-normal.woff2") format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+
+/* ---------- Независимые от темы токены ---------- */
+:root{
+  /* Палитра MGC (нейтрали из фирменного набора) */
+  --mg-g0:#0c0c0e; --mg-g1:#161616; --mg-g2:#1f1f22; --mg-g3:#2d2d2d;
+  --mg-g5:#5b5b5b; --mg-g6:#8a8a8a; --mg-g7:#b9b9b9; --mg-g8:#e8e8e8; --mg-g9:#f6f6f7;
+  --mg-red:#ec0000;       /* фирменный; в интерфейсе — только бренд-маркер */
+  --mg-steel:#5b77aa; --mg-ochre:#b3814c; --mg-sage:#9ab98c; --mg-rose:#be8281;
+  --mg-slate:#718896; --mg-sand:#d9c791; --mg-olive:#92915d; --mg-brick:#983221;
+
+  /* Шрифты и тайпскейл */
+  --mg-sans:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --mg-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --mg-fs-xs:.75rem; --mg-fs-sm:.8125rem; --mg-fs-md:.875rem; --mg-fs-lg:1rem;
+  --mg-fs-xl:1.25rem; --mg-fs-2xl:1.625rem; --mg-fs-3xl:2.25rem; --mg-fs-4xl:3.25rem;
+
+  /* Радиусы */
+  --mg-r-xs:6px; --mg-r-sm:10px; --mg-r-md:14px; --mg-r-lg:20px; --mg-r-xl:28px; --mg-r-pill:999px;
+
+  /* Отступы, сетка 4px */
+  --mg-s1:4px; --mg-s2:8px; --mg-s3:12px; --mg-s4:16px; --mg-s5:20px; --mg-s6:24px;
+  --mg-s8:32px; --mg-s10:40px; --mg-s12:48px; --mg-s16:64px;
+
+  /* Движение */
+  --mg-ease:cubic-bezier(.22,1,.36,1);        /* ease-out expo: основной */
+  --mg-ease-spring:cubic-bezier(.34,1.4,.64,1); /* лёгкая пружина: переключатели */
+  --mg-t-fast:.14s; --mg-t-base:.24s; --mg-t-slow:.4s;
+
+  /* Слои */
+  --mg-z-sticky:20; --mg-z-nav:40; --mg-z-overlay:60;
+
+  /* Плотность: comfortable (по умолчанию) */
+  --mg-h-sm:32px; --mg-h-md:40px; --mg-h-lg:48px;
+  --mg-pad-x:16px;
+  --mg-fs-base:var(--mg-fs-md);
+}
+[data-density="compact"]{--mg-h-sm:28px; --mg-h-md:34px; --mg-h-lg:42px; --mg-pad-x:12px; --mg-fs-base:var(--mg-fs-sm)}
+[data-density="terminal"]{--mg-h-sm:44px; --mg-h-md:56px; --mg-h-lg:68px; --mg-pad-x:22px; --mg-fs-base:var(--mg-fs-lg)}
+
+/* ---------- Тёмная тема (по умолчанию) ---------- */
+:root,[data-theme="dark"]{
+  color-scheme:dark;
+  /* Как тёмная тема macOS: ровный нейтральный серый (windowBackground #1E1E1E), без цветных свечений */
+  --mg-bg:#1e1e1e;
+  --mg-bg-solid:#2a2a2a;                 /* плотная поверхность для фолбэка */
+  --mg-ink:#ececec;                      /* основной текст (label ≈ 85% белого) */
+  --mg-sub:#a8a8a8;                      /* вторичный текст, ≥ 4.5:1 */
+  --mg-faint:#7f7f7f;                    /* подписи, плейсхолдеры (≥ 3:1, только крупно/декор) */
+  --mg-ink-inv:#1e1e1e;                  /* текст на инвертированной кнопке */
+  --mg-line:rgba(255,255,255,.10);       /* separatorColor */
+  --mg-line-strong:rgba(255,255,255,.18);
+
+  /* Стекло: заливка, размытие, граница, блики */
+  --mg-glass-1:rgba(255,255,255,.05);
+  --mg-glass-2:rgba(255,255,255,.075);
+  --mg-glass-3:rgba(44,44,46,.80);       /* меню и диалоги как в macOS (#2C2C2E), текст читается на любом фоне */
+  --mg-blur-1:22px; --mg-blur-2:28px; --mg-blur-3:44px;
+  --mg-sat:150%;
+  --mg-edge:rgba(255,255,255,.10);
+  --mg-edge-hi:rgba(255,255,255,.14);    /* верхний внутренний блик */
+  --mg-sheen:rgba(255,255,255,.025);     /* едва заметный блик */
+  --mg-field:rgba(0,0,0,.24);            /* вдавленные поля ввода */
+  --mg-hover:rgba(255,255,255,.07);
+  --mg-press:rgba(255,255,255,.12);
+  --mg-noise-op:.03;
+  --mg-raise:rgba(255,255,255,.16);      /* выбранный сегмент / вкладка */
+  --mg-raise-ink:#fff;
+  --mg-scrim:rgba(6,6,8,.52);            /* затемнение под модальными окнами */
+
+  --mg-glass-tint:#fff;                  /* цвет стеклянной заливки (для настройки прозрачности) */
+
+  /* Тени: смещение + мягкое размытие */
+  --mg-shadow-1:0 1px 1px rgba(0,0,0,.2),0 6px 18px -10px rgba(0,0,0,.55);
+  --mg-shadow-2:0 2px 4px rgba(0,0,0,.2),0 14px 32px -14px rgba(0,0,0,.65);
+  --mg-shadow-3:0 4px 10px rgba(0,0,0,.25),0 30px 70px -20px rgba(0,0,0,.75);
+
+  /* Семантика */
+  --mg-ok:#a9cf9a;   --mg-warn:#e2c07f;   --mg-err:#f09a96;   --mg-info:#9db6e6;
+  --mg-ok-solid:#86b873; --mg-err-solid:#d6453d;
+  --mg-focus:#8fb0ee;
+  --mg-sel:rgba(143,176,238,.35);
+  --mg-accent:var(--mg-red);
+
+  /* Фоновые пятна страницы: в тёмной теме их нет, фон ровный как в macOS */
+  --mg-blob-a:transparent; --mg-blob-b:transparent; --mg-blob-c:transparent;
+}
+
+/* ---------- Светлая тема ---------- */
+[data-theme="light"]{
+  color-scheme:light;
+  --mg-bg:#e6e8ec;
+  --mg-bg-solid:#f3f4f6;
+  --mg-ink:#17181b;
+  --mg-sub:#4c4e56;
+  --mg-faint:#6d7079;
+  --mg-ink-inv:#ffffff;
+  --mg-line:rgba(20,22,30,.11);
+  --mg-line-strong:rgba(20,22,30,.2);
+  --mg-glass-1:rgba(255,255,255,.5);
+  --mg-glass-2:rgba(255,255,255,.68);
+  --mg-glass-3:rgba(250,251,253,.74);
+  --mg-sat:180%;
+  --mg-edge:rgba(255,255,255,.85);
+  --mg-edge-hi:rgba(255,255,255,1);
+  --mg-sheen:rgba(255,255,255,.7);
+  --mg-field:rgba(20,22,30,.055);
+  --mg-hover:rgba(20,22,30,.055);
+  --mg-press:rgba(20,22,30,.1);
+  --mg-noise-op:.035;
+  --mg-raise:#ffffff; --mg-raise-ink:#17181b; --mg-scrim:rgba(30,34,50,.3);
+  --mg-shadow-1:0 1px 1px rgba(30,34,50,.06),0 6px 18px -10px rgba(30,34,50,.28);
+  --mg-shadow-2:0 2px 4px rgba(30,34,50,.07),0 14px 32px -14px rgba(30,34,50,.34);
+  --mg-shadow-3:0 4px 10px rgba(30,34,50,.1),0 30px 70px -20px rgba(30,34,50,.42);
+  --mg-ok:#2f6a1f; --mg-warn:#80570f; --mg-err:#a02621; --mg-info:#2a4c93;
+  --mg-ok-solid:#5aa043; --mg-err-solid:#c93a32;
+  --mg-focus:#2f5fcf;
+  --mg-sel:rgba(47,95,207,.25);
+  --mg-blob-a:rgba(150,170,214,.42); --mg-blob-b:rgba(255,255,255,.85); --mg-blob-c:rgba(226,208,180,.36);
+}

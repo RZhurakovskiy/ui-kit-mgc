@@ -1,0 +1,5 @@
+/* MGC Glass: стили кита. Порядок важен. */
+@import './tokens.css';
+@import './glass.css';
+@import './base.css';
+@import './components.css';
