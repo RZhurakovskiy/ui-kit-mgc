@@ -4,6 +4,8 @@
 (function () {
   'use strict';
   const MG = window.MG;
+  if (MG.loaded.extra) return;
+  MG.loaded.extra = true;
   const { Component } = MG;
 
   /* ======================= Sidebar ======================= */
@@ -23,7 +25,40 @@
       if (scrim) scrim.addEventListener('click', () => this.close());
       el.addEventListener('keydown', (e) => { if (e.key === 'Escape' && el.hasAttribute('data-open')) { this.close(); } });
       el.addEventListener('click', (e) => { if (this.isDrawer() && e.target.closest('a.mg-sidebar__item')) this.close(); });
+      el.querySelectorAll('[data-sidebar-sub]').forEach((btn) => {
+        const branch = btn.closest('.mg-sidebar__branch');
+        const sub = branch && branch.querySelector('.mg-sidebar__sub');
+        if (!branch || !sub) return;
+        if (!btn.hasAttribute('aria-expanded')) btn.setAttribute('aria-expanded', String(branch.hasAttribute('data-open')));
+        btn.addEventListener('click', () => {
+          if (this.collapsed && !this.isDrawer()) this.fly(branch, btn, sub);
+          else this.toggleBranch(branch, btn);
+        });
+        btn.addEventListener('keydown', (e) => { if (e.key === 'Escape') this.closeFly(); });
+      });
       this.setCollapsed(this.collapsed, { silent: true });
+    }
+    toggleBranch(branch, btn) {
+      const open = !branch.hasAttribute('data-open');
+      branch.toggleAttribute('data-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      this.emit('submenu', { open, item: btn });
+    }
+    fly(branch, btn, sub) {
+      const same = branch.hasAttribute('data-open') && sub.matches(':popover-open');
+      this.closeFly();
+      if (same) return;
+      branch.setAttribute('data-open', '');
+      btn.setAttribute('aria-expanded', 'true');
+      sub.setAttribute('popover', 'manual');
+      sub.showPopover();
+      MG.place(btn, sub, { side: 'right', align: 'start', gap: 8 });
+    }
+    closeFly() {
+      this.el.querySelectorAll('.mg-sidebar__sub').forEach((sub) => {
+        if (sub.matches(':popover-open')) sub.hidePopover();
+      });
+      if (this.collapsed) this.el.querySelectorAll('.mg-sidebar__branch').forEach((b) => b.removeAttribute('data-open'));
     }
     isDrawer() { return this.el.hasAttribute('data-responsive') && matchMedia('(max-width:767px)').matches; }
     setCollapsed(on, { silent = false } = {}) {
@@ -40,6 +75,7 @@
         else { it.removeAttribute('data-tip'); }
       });
       if (this.persist) MG.store.set(this.persist, String(this.collapsed));
+      this.closeFly && this.closeFly();
       if (!silent) this.emit('collapse', { collapsed: this.collapsed });
     }
     open() {
@@ -54,6 +90,43 @@
     }
   }
   Sidebar.register('sidebar');
+
+  /* ======================= Navbar ======================= */
+  class Navbar extends Component {
+    init() {
+      this.el.querySelectorAll('[data-navbar-menu]').forEach((item) => {
+        const btn = item.querySelector('button');
+        const panel = item.querySelector('.mg-navbar__panel');
+        if (!btn || !panel) return;
+        const api = MG.bindPopover(btn, panel, { align: 'start', gap: 8 });
+        btn.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowDown') { e.preventDefault(); api.open(); const a = panel.querySelector('a'); if (a) a.focus(); }
+          if (e.key === 'Escape') api.close();
+        });
+        panel.addEventListener('keydown', (e) => {
+          const links = Array.from(panel.querySelectorAll('a'));
+          const i = links.indexOf(document.activeElement);
+          if (e.key === 'ArrowDown') { e.preventDefault(); (links[Math.min(i + 1, links.length - 1)] || links[0]).focus(); }
+          else if (e.key === 'ArrowUp') { e.preventDefault(); links[Math.max(i - 1, 0)].focus(); }
+          else if (e.key === 'Escape') { e.preventDefault(); api.close(); btn.focus(); }
+        });
+      });
+      const burger = this.el.querySelector('[data-navbar-open]');
+      const drawer = this.el.querySelector('.mg-navbar__drawer');
+      if (burger && drawer) burger.addEventListener('click', () => { if (!drawer.open) drawer.showModal(); });
+      if (drawer) drawer.addEventListener('click', (e) => { if (e.target.closest('a')) drawer.close(); });
+      this.el.querySelectorAll('[data-navbar-sub]').forEach((btn) => {
+        const sub = btn.nextElementSibling;
+        if (!sub) return;
+        btn.addEventListener('click', () => {
+          const open = btn.getAttribute('aria-expanded') !== 'true';
+          btn.setAttribute('aria-expanded', String(open));
+          sub.hidden = !open;
+        });
+      });
+    }
+  }
+  Navbar.register('navbar');
 
   document.addEventListener('click', (e) => {
     const t = e.target.closest('[data-mg-sidebar-open]');

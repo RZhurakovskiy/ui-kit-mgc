@@ -3,6 +3,8 @@
 (function () {
   'use strict';
   const MG = window.MG;
+  if (MG.loaded.wave2) return;
+  MG.loaded.wave2 = true;
   const { Component, esc, ic } = MG;
   const setValue = (input, v) => {
     // нативный сеттер: React иначе не заметит изменение

@@ -4,6 +4,7 @@
 export { MGProvider, useMG, useTheme, useDensity } from './react/MGProvider';
 export type { MGContextValue, MGProviderProps } from './react/MGProvider';
 export { useMGInit } from './react/useMGInit';
+export { useMGEvent } from './react/useMGEvent';
 export { Icon } from './react/Icon';
 export type { IconProps } from './react/Icon';
 export { MGSprite } from './react/MGSprite';

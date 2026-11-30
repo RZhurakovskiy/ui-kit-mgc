@@ -1,6 +1,7 @@
 /* Сборка HTML страниц документации. Работает на сервере и в браузере (чистые строки). */
 import { DOCS, type Page } from './index';
 import { ic, esc } from '../kit/util';
+import { usageSection } from './snippets';
 
 let seq = 0;
 const nextId = (p: string) => `${p}-${++seq}`;
@@ -58,6 +59,7 @@ function renderComponent(p: Page): string {
     <div class="dx-prose">
     ${demo(main)}
     ${rest.length ? H2('primery', 'Примеры') + rest.map((ex, i) => `${H3('ex-' + i, esc(ex.title || ''))}${ex.desc ? `<p>${ex.desc}</p>` : ''}${demo(ex)}`).join('') : ''}
+    ${usageSection(p)}
     ${p.api && p.api.length ? H2('api', 'API') + apiTable(p.api, p.apiHead || ['Имя', 'Тип', 'Описание']) : ''}
     ${p.a11y && p.a11y.length ? H2('dostupnost', 'Доступность') + apiTable(p.a11y, ['Клавиша / атрибут', 'Поведение']) : ''}
     ${p.tokens && p.tokens.length ? H2('tokeny', 'Используемые токены') + `<div class="dx-chips">${p.tokens.map((t: string) => `<code>${esc(t)}</code>`).join('')}</div>` : ''}
@@ -71,6 +73,7 @@ function renderBlock(p: Page): string {
       <div class="dx-meta"><span class="mg-badge">Блок</span><span class="mg-badge" data-tone="info">${esc(p.category || '')}</span></div>
     </header>
     <div class="dx-prose">${demo({ html: p.html, layout: 'block', tall: true }, { frame: true })}
+    ${usageSection(p)}
     ${H2('sostav', 'Состав')}<p>${p.parts || ''}</p>${pager(p)}</div>`;
 }
 

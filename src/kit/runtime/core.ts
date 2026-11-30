@@ -8,6 +8,10 @@
 (function () {
   'use strict';
   const MG = (window.MG = window.MG || {});
+  // повторное выполнение файла (HMR, двойная загрузка) не должно удваивать глобальные слушатели
+  MG.loaded = MG.loaded || {};
+  if (MG.loaded.core) return;
+  MG.loaded.core = true;
 
   /* ---------- утилиты ---------- */
   MG.$ = (s, r = document) => r.querySelector(s);

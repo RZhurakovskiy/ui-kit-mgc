@@ -41,6 +41,10 @@
 .mg-loader[data-size="lg"]{--_s:128px}
 .mg-pageloader{position:fixed;inset:0;z-index:var(--mg-z-overlay);display:grid;place-content:center;justify-items:center;gap:var(--mg-s5);background:var(--mg-bg);color:var(--mg-ink)}
 .mg-pageloader[hidden]{display:none}
+/* вариант на <dialog>: открывается в top layer и всегда занимает весь экран, даже внутри стеклянных карточек */
+dialog.mg-pageloader{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;overflow:hidden}
+dialog.mg-pageloader:not([open]){display:none}
+dialog.mg-pageloader::backdrop{background:var(--mg-bg)}
 .mg-pageloader__text{color:var(--mg-sub);font-size:var(--mg-fs-md)}
 @media (prefers-reduced-motion:reduce){.mg-loader::before{animation-duration:3s}}
 

@@ -8,6 +8,8 @@
 (function () {
   'use strict';
   const MG = window.MG;
+  if (MG.loaded.components) return;
+  MG.loaded.components = true;
   const { Component, ic, esc } = MG;
 
   /* ======================= Tabs ======================= */
@@ -350,7 +352,13 @@
 
   /* ======================= Toast ======================= */
   const TONE_ICON = { ok: 'check-circle', warn: 'alert-triangle', err: 'alert-circle', info: 'info', neutral: 'bell' };
+  let lastToast = { key: '', at: 0 };
   MG.toast = ({ title = '', description = '', tone = 'neutral', duration = 5000, action } = {}) => {
+    // два одинаковых уведомления подряд (двойной клик, повторный обработчик) сливаются в одно
+    const key = `${tone}|${title}|${description}`;
+    const now = performance.now();
+    if (key === lastToast.key && now - lastToast.at < 400) return { close() {} };
+    lastToast = { key, at: now };
     let box = document.getElementById('mg-toaster');
     if (!box) {
       box = document.createElement('div');

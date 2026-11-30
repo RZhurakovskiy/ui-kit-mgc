@@ -35,11 +35,36 @@ const sidebar = (id: string, o: { collapsed?: boolean; persist?: boolean } = {})
 const appShell = (inner: string) => `<div style="display:flex;gap:var(--mg-s3);width:100%;align-items:stretch" data-demo-shell>${inner}${NAV_JS}</div>`;
 
 D.add({
-  id: 'sidebar', type: 'component', group: 'Навигация', title: 'Боковое меню', name: 'Sidebar', cls: '.mg-sidebar', js: 'sidebar', isNew: true,
+  id: 'sidebar', type: 'component', group: 'Навигация', title: 'Боковое меню', name: 'Sidebar', cls: '.mg-sidebar', js: 'sidebar', isNew: true, order: 2, keywords: 'сайдбар боковая панель навигация меню sidebar nav вложенное подменю',
   desc: 'Основная навигация приложения. Сворачивается в узкую рейку с подсказками, запоминает состояние и на телефоне превращается в выезжающую панель.',
   examples: [
     { title: 'Раскрытое меню', layout: 'block', html: appShell(`${sidebar('sb-open')}<div class="mg-glass-1" style="flex:1;min-width:0;border-radius:var(--mg-r-lg);display:grid;place-content:center;color:var(--mg-faint);font-size:var(--mg-fs-md)">Область содержимого</div>`) },
     { title: 'Свёрнутое меню с запоминанием', layout: 'block', html: appShell(`${sidebar('sb-rail', { collapsed: true, persist: true })}<div class="mg-glass-1" style="flex:1;min-width:0;border-radius:var(--mg-r-lg);display:grid;place-content:center;color:var(--mg-faint);font-size:var(--mg-fs-md);text-align:center;padding:var(--mg-s4)">Наведите на значок, чтобы увидеть подпись.<br>Состояние сохраняется в <code>localStorage</code>.</div>`) },
+    { title: 'С вложенными пунктами', desc: 'В узкой рейке группа открывается панелью справа.', layout: 'block', html: appShell(`
+      <aside class="mg-sidebar mg-glass-1" data-mg="sidebar" data-collapsed="false" style="height:460px">
+        <div class="mg-sidebar__head">
+          <a class="mg-sidebar__brand" href="#!" aria-label="MGC GROUP">${logoSvg('horizontal', { height: 20, className: 'mg-sidebar__logo' })}${logoSvg('mark', { height: 26, className: 'mg-sidebar__mark mg-logo--brand' })}</a>
+          <button class="mg-btn mg-btn--ghost mg-btn--icon mg-btn--sm" type="button" data-sidebar-toggle aria-expanded="true" aria-label="Свернуть меню">${ic('panel-left')}</button>
+        </div>
+        <nav class="mg-sidebar__nav" aria-label="Основная навигация">
+          <div class="mg-sidebar__branch" data-open>
+            <button class="mg-sidebar__item" type="button" data-sidebar-sub aria-expanded="true">${ic('factory')}<span class="mg-sidebar__text">Производство</span>${ic('chevron-down')}</button>
+            <div class="mg-sidebar__sub mg-glass-3">
+              <a class="mg-sidebar__item" href="#!" aria-current="page"><span class="mg-sidebar__text">Сводка смены</span></a>
+              <a class="mg-sidebar__item" href="#!"><span class="mg-sidebar__text">Линии</span></a>
+              <a class="mg-sidebar__item" href="#!"><span class="mg-sidebar__text">Заказы</span></a>
+            </div>
+          </div>
+          <div class="mg-sidebar__branch">
+            <button class="mg-sidebar__item" type="button" data-sidebar-sub aria-expanded="false">${ic('wrench')}<span class="mg-sidebar__text">Обслуживание</span>${ic('chevron-down')}</button>
+            <div class="mg-sidebar__sub mg-glass-3">
+              <a class="mg-sidebar__item" href="#!"><span class="mg-sidebar__text">Заявки на ремонт</span></a>
+              <a class="mg-sidebar__item" href="#!"><span class="mg-sidebar__text">Склад запчастей</span></a>
+            </div>
+          </div>
+        </nav>
+      </aside>
+      <div class="mg-glass-1" style="flex:1;min-width:0;border-radius:var(--mg-r-lg);display:grid;place-content:center;color:var(--mg-faint);font-size:var(--mg-fs-md)">Сверните меню и нажмите значок группы</div>`) },
   ],
   usage: `<aside class="mg-sidebar mg-glass-1" data-mg="sidebar" data-collapsed="false" data-persist="main" data-responsive id="app-nav">\n  <div class="mg-sidebar__head">\n    <a class="mg-sidebar__brand" href="/">\n      <svg class="mg-logo mg-sidebar__logo">…горизонтальный логотип…</svg>\n      <svg class="mg-logo mg-sidebar__mark mg-logo--brand">…знак…</svg>\n    </a>\n    <button class="mg-btn mg-btn--ghost mg-btn--icon mg-btn--sm" data-sidebar-toggle aria-label="Свернуть меню">…</button>\n  </div>\n  <nav class="mg-sidebar__nav">\n    <div class="mg-sidebar__group">\n      <div class="mg-sidebar__label">Производство</div>\n      <a class="mg-sidebar__item" href="/lines" aria-current="page"><svg class="mg-ic">…</svg><span class="mg-sidebar__text">Линии</span><span class="mg-sidebar__count">12</span></a>\n    </div>\n  </nav>\n  <div class="mg-sidebar__foot">…</div>\n</aside>\n\n<!-- на телефоне открывается кнопкой в шапке -->\n<button class="mg-btn mg-btn--icon" data-mg-sidebar-open="#app-nav" aria-label="Меню">…</button>`,
   api: [
@@ -48,6 +73,8 @@ D.add({
     ['data-responsive', 'атрибут', 'На экране уже 768 px меню становится выезжающей панелью с затемнением. Открывается кнопкой с <code>data-mg-sidebar-open="#id"</code>.'],
     ['data-sidebar-toggle', 'атрибут', 'Кнопка свёртывания. На телефоне закрывает панель.'],
     ['aria-current="page"', 'атрибут', 'Текущий пункт: подсвечивается и получает полоску слева.'],
+    ['data-sidebar-sub', 'атрибут', 'Кнопка группы с вложенными пунктами. В рейке открывает панель справа.'],
+    ['mg:submenu', 'событие', '<code>detail.open</code>: вложенная группа раскрыта или закрыта.'],
     ['mg:collapse', 'событие', '<code>detail.collapsed</code>: меню свёрнуто или раскрыто.'],
     ['mg:toggle', 'событие', '<code>detail.open</code>: выезжающая панель открылась или закрылась.'],
     ['--mg-sidebar-w, --mg-sidebar-rail', 'токен', 'Ширина раскрытого меню (248 px) и рейки (72 px).'],
@@ -56,8 +83,74 @@ D.add({
   tokens: ['--mg-glass-1', '--mg-r-lg', '--mg-hover', '--mg-press', '--mg-sidebar-w', '--mg-sidebar-rail'],
 });
 
+const navLinks = `
+  <a href="#!"><b>Линии</b><span>12 в работе</span></a>
+  <a href="#!"><b>Заказы</b><span>Очередь смены</span></a>
+  <a href="#!"><b>Заявки на ремонт</b><span>3 аварии</span></a>`;
+
 D.add({
-  id: 'topbar', type: 'component', group: 'Навигация', title: 'Шапка приложения', name: 'Topbar', cls: '.mg-topbar', js: false, isNew: true,
+  id: 'navbar', type: 'component', group: 'Навигация', title: 'Панель навигации', name: 'Navbar', cls: '.mg-navbar', js: 'navbar', isNew: true, order: 1, keywords: 'навбар меню логотип шапка выпадающее вложенное navbar',
+  desc: 'Верхняя панель приложения. Простой ряд ссылок или разделы с выпадающими пунктами. На телефоне оба варианта открываются кнопкой меню.',
+  examples: [
+    { title: 'С логотипом', layout: 'block', html: `
+      <header class="mg-navbar mg-glass-1" data-mg="navbar" style="width:100%">
+        <a class="mg-navbar__brand" href="#!" aria-label="MGC GROUP">${logoSvg('horizontal', { height: 20 })}</a>
+        <nav class="mg-navbar__menu" aria-label="Разделы">
+          <a href="#!" aria-current="page">Сводка</a><a href="#!">Линии</a><a href="#!">Заказы</a><a href="#!">Ремонт</a>
+        </nav>
+        <div class="mg-navbar__actions">
+          <button class="mg-btn mg-btn--ghost mg-btn--icon" type="button" aria-label="Поиск">${ic('search')}</button>
+          <span class="mg-avatar mg-avatar--sm">ИП</span>
+        </div>
+        ${NAV_JS}
+      </header>` },
+    { title: 'С выпадающими пунктами', layout: 'block', html: `
+      <header class="mg-navbar mg-glass-1" data-mg="navbar" style="width:100%">
+        <a class="mg-navbar__brand" href="#!" aria-label="MGC GROUP">${logoSvg('horizontal', { height: 20 })}</a>
+        <nav class="mg-navbar__menu" aria-label="Разделы">
+          <a href="#!" aria-current="page">Сводка</a>
+          <div class="mg-navbar__item" data-navbar-menu>
+            <button type="button">${ic('factory')} Производство ${ic('chevron-down')}</button>
+            <div class="mg-navbar__panel mg-glass-3" popover><div class="mg-navbar__label">Цех</div>${navLinks}</div>
+          </div>
+          <div class="mg-navbar__item" data-navbar-menu>
+            <button type="button">${ic('layers')} Склад ${ic('chevron-down')}</button>
+            <div class="mg-navbar__panel mg-glass-3" popover><a href="#!"><b>Запчасти</b><span>Остатки</span></a><a href="#!"><b>Поставки</b><span>На этой неделе</span></a></div>
+          </div>
+        </nav>
+        <div class="mg-navbar__actions"><span class="mg-avatar mg-avatar--sm">ИП</span></div>
+        <button class="mg-btn mg-btn--ghost mg-btn--icon mg-navbar__burger" type="button" data-navbar-open aria-label="Меню">${ic('menu')}</button>
+        <dialog class="mg-dialog mg-navbar__drawer mg-glass-3" data-side="left" aria-label="Меню">
+          <a href="#!">Сводка</a>
+          <button class="mg-btn" type="button" data-navbar-sub aria-expanded="true">Производство ${ic('chevron-down')}</button>
+          <div class="mg-navbar__sub">${navLinks}</div>
+          <button class="mg-btn mg-btn--ghost" type="button" data-mg-close>Закрыть</button>
+        </dialog>
+      </header>` },
+    { title: 'Как на телефоне', desc: 'Кнопка меню открывает ту же панель, что появится на экране уже 768 px.', layout: 'block', html: `
+      <header class="mg-navbar mg-glass-1" data-mg="navbar" data-force-burger style="width:min(100%,420px);margin-inline:auto">
+        <button class="mg-btn mg-btn--ghost mg-btn--icon mg-navbar__burger" type="button" data-navbar-open aria-label="Меню">${ic('menu')}</button>
+        <a class="mg-navbar__brand" href="#!" aria-label="MGC GROUP">${logoSvg('mark', { height: 22, className: 'mg-logo--brand' })}</a>
+        <div class="mg-navbar__actions"><span class="mg-avatar mg-avatar--sm">ИП</span></div>
+        <dialog class="mg-dialog mg-navbar__drawer mg-glass-3" data-side="left" aria-label="Меню">
+          <a href="#!">Сводка</a><a href="#!">Линии</a><a href="#!">Заказы</a>
+          <button class="mg-btn mg-btn--ghost" type="button" data-mg-close>Закрыть</button>
+        </dialog>
+      </header>` },
+  ],
+  usage: `<header class="mg-navbar mg-glass-1" data-mg="navbar">\n  <a class="mg-navbar__brand" href="/">…логотип…</a>\n  <nav class="mg-navbar__menu">\n    <a href="/" aria-current="page">Сводка</a>\n    <div class="mg-navbar__item" data-navbar-menu>\n      <button type="button">Производство</button>\n      <div class="mg-navbar__panel mg-glass-3" popover>\n        <a href="/lines"><b>Линии</b><span>12 в работе</span></a>\n      </div>\n    </div>\n  </nav>\n  <button class="mg-btn mg-btn--icon mg-navbar__burger" type="button" data-navbar-open aria-label="Меню">…</button>\n  <dialog class="mg-dialog mg-navbar__drawer mg-glass-3" data-side="left" aria-label="Меню">…те же ссылки…</dialog>\n</header>`,
+  api: [
+    ['data-navbar-menu', 'атрибут', 'Пункт с выпадающей панелью. Кнопка и <code>.mg-navbar__panel</code>.'],
+    ['data-navbar-open', 'атрибут', 'Кнопка, которая открывает боковую панель на телефоне.'],
+    ['data-navbar-sub', 'атрибут', 'В боковой панели: раскрывает вложенные ссылки.'],
+    ['data-force-burger', 'атрибут', 'Всегда показывает кнопку меню. На сайте это делает ширина до 768 px.'],
+  ],
+  a11y: [['nav', 'Разделы лежат в <nav> с aria-label'], ['aria-expanded', 'Кнопка раздела и вложенная группа отражают состояние'], ['↓ и Esc', 'Открывают список и закрывают его'], ['Диалог', 'На телефоне меню это нативный dialog: фокус остаётся внутри']],
+  tokens: ['--mg-glass-1', '--mg-glass-3', '--mg-hover', '--mg-press', '--mg-z-overlay'],
+});
+
+D.add({
+  id: 'topbar', type: 'component', group: 'Навигация', title: 'Шапка приложения', name: 'Topbar', cls: '.mg-topbar', js: false, isNew: true, keywords: 'шапка навбар панель навигации navbar header',
   desc: 'Верхняя панель: логотип, разделы, поиск и действия пользователя. Может «прилипать» к верху при прокрутке.',
   examples: [
     { title: 'С разделами', layout: 'block', html: `
@@ -134,7 +227,7 @@ D.add({
 });
 
 D.add({
-  id: 'loading', type: 'component', group: 'Обратная связь', title: 'Загрузка', name: 'Spinner / Loader', cls: '.mg-spinner', js: false, isNew: true,
+  id: 'loading', type: 'component', group: 'Обратная связь', title: 'Спиннер и загрузка', name: 'Spinner / Loader', cls: '.mg-spinner', js: false, isNew: true, keywords: 'спиннер лоадер загрузка прелоадер индикатор spinner loader loading',
   desc: 'Спиннер для коротких операций, затемнение блока при обновлении данных и экран загрузки страницы со знаком MGC.',
   examples: [
     { title: 'Спиннер', layout: 'start', html: `
@@ -154,14 +247,14 @@ D.add({
         <div class="mg-loading__veil" role="status"><span class="mg-spinner" data-size="lg"></span><span>Обновляем…</span></div>
       </div>
       <div class="mg-row" style="justify-content:center;margin-top:var(--mg-s3)"><button class="mg-btn mg-btn--sm" type="button" onclick="var b=document.getElementById('ld-demo');b.toggleAttribute('data-active')">Переключить</button></div>` },
-    { title: 'Знак в кольце и экран страницы', layout: 'start', html: `
-      <span class="mg-loader" data-size="sm" role="status" aria-label="Загрузка">${logoSvg('mark', { className: 'mg-logo--brand' })}</span>
-      <span class="mg-loader" role="status" aria-label="Загрузка">${logoSvg('mark', { className: 'mg-logo--brand' })}</span>
-      <button class="mg-btn" type="button" onclick="var p=document.getElementById('pl-demo');p.hidden=false;setTimeout(function(){p.hidden=true},1800)">Показать экран загрузки</button>
-      <div class="mg-pageloader" id="pl-demo" hidden role="status"><span class="mg-loader" data-size="lg">${logoSvg('mark', { className: 'mg-logo--brand' })}</span><span class="mg-pageloader__text">Загружаем рабочее место…</span></div>` },
+    { title: 'Знак в кольце', layout: 'start', html: `
+      <span class="mg-loader" role="status" aria-label="Загрузка">${logoSvg('mark', { className: 'mg-logo--brand' })}</span>` },
+    { title: 'Экран загрузки страницы', desc: 'Занимает весь экран и закрывается сам через две секунды. В вашем приложении закройте его, когда данные готовы: <code>dialog.close()</code>. Esc тоже закрывает.', layout: 'start', html: `
+      <button class="mg-btn" type="button" onclick="var p=document.getElementById('pl-demo');p.showModal();setTimeout(function(){p.close()},2000)">Показать экран загрузки</button>
+      <dialog class="mg-pageloader" id="pl-demo" role="status" aria-label="Загрузка"><span class="mg-loader" data-size="lg">${logoSvg('mark', { className: 'mg-logo--brand' })}</span><span class="mg-pageloader__text">Загружаем рабочее место…</span></dialog>` },
   ],
-  usage: `<span class="mg-spinner" role="status" aria-label="Загрузка"></span>\n\n<!-- блок с затемнением: добавьте data-active на время загрузки -->\n<section class="mg-loading" data-active>\n  …содержимое…\n  <div class="mg-loading__veil" role="status"><span class="mg-spinner"></span> Обновляем…</div>\n</section>\n\n<!-- экран загрузки страницы -->\n<div class="mg-pageloader" role="status">\n  <span class="mg-loader">…знак MGC…</span>\n</div>`,
-  api: [['data-size="sm | lg | xl"', 'атрибут', 'Спиннер: 16, 24 (по умолчанию), 40, 64 px. У <code>.mg-loader</code>: sm 48, по умолчанию 88, lg 128 px.'], ['data-tone="ok | err | muted | inverse"', 'атрибут', 'Цвет спиннера. <code>inverse</code> нужен на тёмной кнопке.'], ['.mg-loading[data-active]', 'класс', 'Показывает затемнение блока и блокирует клики по содержимому.'], ['.mg-pageloader', 'класс', 'Экран на всю страницу. Скрывайте атрибутом <code>hidden</code>.']],
+  usage: `<span class="mg-spinner" role="status" aria-label="Загрузка"></span>\n\n<!-- блок с затемнением: добавьте data-active на время загрузки -->\n<section class="mg-loading" data-active>\n  …содержимое…\n  <div class="mg-loading__veil" role="status"><span class="mg-spinner"></span> Обновляем…</div>\n</section>\n\n<!-- экран загрузки страницы: dialog, открывается через showModal() -->\n<dialog class="mg-pageloader" id="page-loader" role="status" aria-label="Загрузка">\n  <span class="mg-loader">…знак MGC…</span>\n</dialog>\n<script>document.getElementById('page-loader').showModal()</script>`,
+  api: [['data-size="sm | lg | xl"', 'атрибут', 'Спиннер: 16, 24 (по умолчанию), 40, 64 px. У <code>.mg-loader</code>: sm 48, по умолчанию 88, lg 128 px.'], ['data-tone="ok | err | muted | inverse"', 'атрибут', 'Цвет спиннера. <code>inverse</code> нужен на тёмной кнопке.'], ['.mg-loading[data-active]', 'класс', 'Показывает затемнение блока и блокирует клики по содержимому.'], ['dialog.mg-pageloader', 'класс', 'Экран на всю страницу. Открывайте через <code>showModal()</code>: так он в top layer и не зависит от родителей со стеклом. Вариант <code>div.mg-pageloader[hidden]</code> годится только если лежит прямо в <code>body</code>.']],
   a11y: [['role="status"', 'Скринридер объявит состояние без перевода фокуса'], ['aria-busy', 'Ставьте на кнопку или область, пока идёт загрузка'], ['prefers-reduced-motion', 'Вращение замедляется втрое']],
   tokens: ['--mg-ink', '--mg-line', '--mg-bg', '--mg-z-overlay'],
 });

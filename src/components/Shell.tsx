@@ -19,14 +19,12 @@ const NAV = [
   { key: 'blocks', href: '/blocks', label: 'Блоки' },
   { key: 'examples', href: '/examples', label: 'Примеры' },
   { key: 'themes', href: '/docs/theming', label: 'Темы' },
-  { key: 'showcase', href: '/showcase', label: 'Showcase' },
 ];
 
 function sectionOf(path: string) {
   if (path.startsWith('/components')) return 'components';
   if (path.startsWith('/blocks')) return 'blocks';
   if (path.startsWith('/examples')) return 'examples';
-  if (path.startsWith('/showcase')) return 'showcase';
   if (path === '/docs/theming') return 'themes';
   return 'docs';
 }

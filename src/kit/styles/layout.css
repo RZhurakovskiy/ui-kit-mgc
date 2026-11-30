@@ -36,6 +36,18 @@
 .mg-sidebar__count{min-width:22px;height:20px;padding:0 7px;border-radius:99px;background:var(--mg-field);border:1px solid var(--mg-line);font:500 11px/18px var(--mg-mono);text-align:center;color:var(--mg-sub)}
 .mg-sidebar__count[data-tone="err"]{background:var(--mg-err-solid);border-color:transparent;color:#fff}
 .mg-sidebar[data-collapsed="true"] .mg-sidebar__item{justify-content:center;padding:0}
+.mg-sidebar__branch>.mg-sidebar__item .mg-ic:last-child{margin-left:auto;transition:transform .3s var(--mg-ease)}
+.mg-sidebar__branch[data-open]>.mg-sidebar__item .mg-ic:last-child{transform:rotate(180deg)}
+.mg-sidebar__sub{display:grid;gap:2px;padding-left:28px}
+.mg-sidebar__branch:not([data-open]) .mg-sidebar__sub{display:none}
+.mg-sidebar[data-collapsed="true"] .mg-sidebar__branch>.mg-sidebar__item .mg-ic:last-child{display:none}
+.mg-sidebar[data-collapsed="true"] .mg-sidebar__sub{display:none;padding:6px}
+.mg-sidebar[data-collapsed="true"] .mg-sidebar__sub:popover-open,.mg-sidebar[data-collapsed="true"] .mg-sidebar__sub[data-popover-open]{
+  display:grid;position:fixed;z-index:var(--mg-z-overlay);min-width:200px;margin:0;padding:6px;border-radius:var(--mg-r-md);
+  background:var(--mg-glass-3);border:1px solid var(--mg-edge);box-shadow:var(--mg-shadow-2,0 12px 32px rgba(0,0,0,.18));
+}
+.mg-sidebar[data-collapsed="true"] .mg-sidebar__sub .mg-sidebar__text{display:block}
+.mg-sidebar[data-collapsed="true"] .mg-sidebar__sub .mg-sidebar__item{justify-content:flex-start;padding:0 var(--mg-s3)}
 .mg-sidebar[data-collapsed="true"] .mg-sidebar__text{display:none}
 .mg-sidebar[data-collapsed="true"] .mg-sidebar__count{position:absolute;top:3px;right:6px;min-width:16px;height:16px;padding:0 4px;font-size:9.5px;line-height:14px}
 .mg-sidebar[data-collapsed="true"] .mg-sidebar__item[aria-current="page"]::before{left:-8px}
@@ -70,6 +82,34 @@
 .mg-topbar__spacer{flex:1}
 .mg-topbar__actions{display:flex;align-items:center;gap:var(--mg-s2);flex:none}
 .mg-topbar__title{font-size:var(--mg-fs-lg);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- Навбар: логотип, ссылки и выпадающие разделы ---------- */
+.mg-navbar{display:flex;align-items:center;gap:var(--mg-s3);height:64px;padding:0 var(--mg-s4);border-radius:var(--mg-r-lg);color:var(--mg-ink);min-width:0}
+.mg-navbar__brand{display:flex;align-items:center;flex:none;color:inherit;text-decoration:none}
+.mg-navbar__menu{display:flex;align-items:center;gap:2px;min-width:0}
+.mg-navbar__menu>a,.mg-navbar__item>button{
+  display:inline-flex;align-items:center;gap:6px;height:var(--mg-h-sm);padding:0 var(--mg-s3);
+  border:0;border-radius:var(--mg-r-sm);background:none;color:var(--mg-sub);font:inherit;font-weight:500;font-size:var(--mg-fs-md);
+  text-decoration:none;cursor:pointer;white-space:nowrap;
+}
+.mg-navbar__menu>a:hover,.mg-navbar__item>button:hover,.mg-navbar__item>button[aria-expanded="true"]{background:var(--mg-hover);color:var(--mg-ink)}
+.mg-navbar__menu>a[aria-current="page"]{background:var(--mg-press);color:var(--mg-ink)}
+.mg-navbar__actions{display:flex;align-items:center;gap:var(--mg-s2);margin-left:auto;flex:none}
+.mg-navbar__burger{display:none}
+.mg-navbar__panel{position:fixed;z-index:var(--mg-z-overlay);width:min(340px,calc(100vw - 24px));margin:0;padding:8px;border-radius:var(--mg-r-lg);inset:auto}
+.mg-navbar__panel a,.mg-navbar__drawer a{display:grid;gap:2px;padding:10px 12px;border-radius:var(--mg-r-sm);color:inherit;text-decoration:none}
+.mg-navbar__panel a:hover,.mg-navbar__panel a:focus-visible,.mg-navbar__drawer a:hover{background:var(--mg-hover);outline:none}
+.mg-navbar__panel a span,.mg-navbar__drawer a span{color:var(--mg-sub);font-size:var(--mg-fs-sm);font-weight:400}
+.mg-navbar__panel .mg-navbar__label,.mg-navbar__drawer .mg-navbar__label{padding:10px 12px 4px;font-size:var(--mg-fs-xs);color:var(--mg-faint)}
+.mg-navbar__drawer{width:min(320px,100vw);max-width:none;height:100dvh;max-height:none;margin:0;padding:var(--mg-s4);border-radius:0}
+.mg-navbar__drawer [data-navbar-sub]{display:flex;width:100%;align-items:center;justify-content:space-between}
+.mg-navbar__sub{display:grid;padding-left:12px}
+@media (max-width:767px){
+  .mg-navbar__menu{display:none}
+  .mg-navbar__burger{display:inline-flex}
+}
+.mg-navbar[data-force-burger] .mg-navbar__menu{display:none}
+.mg-navbar[data-force-burger] .mg-navbar__burger{display:inline-flex}
 
 /* ---------- Нижнее меню (терминал, телефон) ---------- */
 .mg-bottomnav{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:6px;border-radius:var(--mg-r-xl);color:var(--mg-ink)}

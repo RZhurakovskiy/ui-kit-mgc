@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { DOCS as D } from './registry';
 import { ic, esc } from '../kit/util';
-/* Разделы, которые строятся на следующих этапах плана: Примеры и Showcase */
+/* Раздел «Примеры» собирается отдельным заходом. */
 
   const planned = (items) => `<ul class="dx-list" style="margin-top:var(--mg-s4)">${items.map((i) => `<li>${i}</li>`).join('')}</ul>`;
 
@@ -23,19 +23,3 @@ import { ic, esc } from '../kit/util';
     },
   });
 
-  D.add({
-    id: 'showcase', type: 'doc', route: '/showcase', group: 'Примеры', title: 'Showcase',
-    render() {
-      return `
-      <header class="dx-head"><h1>Showcase</h1><p class="dx-lead">Витрина, где компоненты и собранные интерфейсы показаны во всей красе: разбор стекла по слоям, X-ray режим, три устройства и сценарий аварии.</p></header>
-      <div class="dx-prose">
-        <div class="mg-empty mg-glass-1" style="border-radius:var(--mg-r-xl);margin-top:var(--mg-s8)">
-          <div class="mg-empty__icon">${ic('zap')}</div>
-          <div class="mg-empty__title">Раздел в разработке</div>
-          <p class="mg-empty__desc">Сначала доводим кит и блоки до качества, затем собираем витрину поверх них.</p>
-        </div>
-        <h2 id="plan">Что будет внутри</h2>
-        ${planned(['<strong>Разбор стекла</strong>: карточка по скроллу раскладывается на слои', '<strong>X-ray</strong>: экран разбирается на компоненты, клик ведёт в документацию', '<strong>Три устройства</strong> с общим переключателем «Светлая, Тёмная»', '<strong>Сценарий «Авария на линии»</strong>: баннер, панель заявки, уведомление', '<strong>До и После</strong>: типовой MES против MGC Glass', '<strong>Лаборатория стекла</strong> (уже доступна на странице «Темизация»)'])}
-      </div>`;
-    },
-  });

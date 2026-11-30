@@ -21,9 +21,12 @@ export function PageView({ route }: { route: string }) {
       if (cancelled || !el || el.dataset.ready === route) return;
       el.dataset.ready = route;
 
-      // <script> из innerHTML сам не выполняется: пересоздаём
+      // <script> из innerHTML сам не выполняется: пересоздаём один раз.
+      // В dev React вызывает эффект дважды, повторный запуск удваивал обработчики (два тоста).
       el.querySelectorAll('script').forEach((s) => {
+        if (s.dataset.ran === '1') return;
         const n = document.createElement('script');
+        n.dataset.ran = '1';
         n.textContent = s.textContent;
         s.replaceWith(n);
       });
@@ -33,6 +36,24 @@ export function PageView({ route }: { route: string }) {
         r.addEventListener('change', () => {
           const frame = r.closest('[data-demo]')?.querySelector<HTMLElement>('.dx-frame');
           if (frame) frame.dataset.w = r.value;
+        });
+      });
+
+      el.querySelectorAll<HTMLElement>('[data-usage]').forEach((box) => {
+        const saved = localStorage.getItem('dx:fw') || 'html';
+        const apply = (id: string) => {
+          box.querySelectorAll<HTMLButtonElement>('[data-usage-tab]').forEach((b) => {
+            b.setAttribute('aria-selected', String(b.dataset.usageTab === id));
+          });
+          box.querySelectorAll<HTMLElement>('[data-usage-panel]').forEach((p) => {
+            p.hidden = p.dataset.usagePanel !== id;
+          });
+          localStorage.setItem('dx:fw', id);
+        };
+        if (box.querySelector(`[data-usage-panel="${saved}"]`)) apply(saved);
+        box.addEventListener('click', (e) => {
+          const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-usage-tab]');
+          if (b?.dataset.usageTab) apply(b.dataset.usageTab);
         });
       });
 
