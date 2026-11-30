@@ -1,0 +1,12 @@
+/* MGC Glass для проектов с готовым сбросом стилей (Vuetify, Bootstrap, Element).
+   Тот же набор, что index.css, но без глобальных правил для html, body, заголовков и ссылок:
+   не трогает ваш layout и типографику, оформляет только классы mg-*.
+   Подключайте ПОСЛЕ стилей Vuetify. */
+@import './tokens.css';
+@import './glass.css';
+@import './base-lite.css';
+@import './components.css';
+@import './layout.css';
+@import './controls.css';
+@import './wave2.css';
+@import './logo.css';

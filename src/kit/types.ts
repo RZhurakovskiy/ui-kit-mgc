@@ -60,6 +60,15 @@ export interface MGEventMap {
   'mg:change': CustomEvent<{ index: number; tab: HTMLElement }>;
   'mg:select': CustomEvent<{ value: string; item: HTMLElement }>;
   'mg:selection': CustomEvent<{ count: number }>;
+  'mg:collapse': CustomEvent<{ collapsed: boolean }>;
+  'mg:toggle': CustomEvent<{ open: boolean }>;
+  'mg:tags': CustomEvent<{ tags: string[] }>;
+  'mg:pin': CustomEvent<{ value: string }>;
+  'mg:complete': CustomEvent<{ value: string }>;
+  'mg:date': CustomEvent<{ start: string | null; end: string | null }>;
+  'mg:files': CustomEvent<{ files: File[] }>;
+  'mg:reject': CustomEvent<{ rejected: { file: File; error: string }[] }>;
+  'mg:command': CustomEvent<{ value: string; item: HTMLElement }>;
 }
 
 declare global {

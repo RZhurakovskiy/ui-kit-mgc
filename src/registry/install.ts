@@ -21,12 +21,11 @@ const head = (title: string, lead: string) => `<header class="dx-head"><h1>${tit
 const TREE = `src/
   kit/
     index.ts
-    types.ts
-    toast.ts
-    util.ts
-    styles/        tokens.css, glass.css, base.css, components.css, index.css
-    runtime/       core.ts, components.ts, load.ts
-    react/         MGProvider.tsx, Icon.tsx, MGSprite.tsx, ThemeScript.tsx, useMGInit.ts, sprite.ts
+    types.ts, state.ts, toast.ts, util.ts, sprite.ts, theme-script.ts
+    styles/        tokens.css, glass.css, base.css, components.css, layout.css, controls.css, wave2.css, logo.css, index.css
+    runtime/       core.ts, components.ts, extra.ts, wave2.ts, load.ts
+    logo/          logo.ts, paths.ts
+    react/         MGProvider.tsx, Icon.tsx, Logo.tsx, MGSprite.tsx, ThemeScript.tsx, useMGInit.ts
 public/
   fonts/           IBM Plex Sans и Mono (10 файлов .woff2)`;
 
@@ -201,13 +200,59 @@ D.add({
   keywords: 'подключение react next typescript npm копирование kit',
   render() {
     return `
-    ${head('Установка', 'Как подключить MGC Glass к существующему проекту на React или Next.js. Кит копируется в проект папкой, как в shadcn/ui, и не тянет за собой зависимостей.')}
+    ${head('Установка', 'Как подключить MGC Glass к существующему проекту на React, Next.js, Vue 3 или Vue 2. Кит копируется в проект папкой, как в shadcn/ui, и не тянет за собой зависимостей.')}
     <div class="dx-prose">
+      ${H2('framework', 'Выберите фреймворк')}
+      <div data-mg="tabs">
+        <div class="mg-tabs" role="tablist" aria-label="Фреймворк">
+          <button role="tab" aria-controls="fw-react" aria-selected="true">React и Next.js</button>
+          <button role="tab" aria-controls="fw-vue3">Vue 3</button>
+          <button role="tab" aria-controls="fw-vue27">Vue 2.7</button>
+          <button role="tab" aria-controls="fw-vue26">Vue 2.6</button>
+        </div>
+        <div class="dx-fw">
+          <div id="fw-react">
+            ${table(['Что', 'Значение'], [
+              ['Копировать', '<code>kit/react</code> и общие папки, шрифты'],
+              ['Подключение', '<code>MGProvider</code>, <code>ThemeScript</code>, <code>MGSprite</code> в корневом шаблоне'],
+              ['Тема и уведомления', '<code>useTheme()</code>, <code>toast()</code>'],
+              ['Инструкции', '<a class="mg-link" href="/docs/nextjs">Next.js</a>, <a class="mg-link" href="/docs/react-vite">React + Vite</a>, <a class="mg-link" href="/docs/react-usage">Компоненты в React</a>'],
+            ])}
+          </div>
+          <div id="fw-vue3" hidden>
+            ${table(['Что', 'Значение'], [
+              ['Копировать', '<code>kit/vue3</code> и общие папки, шрифты'],
+              ['Подключение', '<code>app.use(MGPlugin)</code> и один импорт стилей'],
+              ['Тема и уведомления', 'Composition API: <code>useTheme()</code>, <code>useToast()</code>. Options API: <code>this.$mg</code>'],
+              ['Инструкции', '<a class="mg-link" href="/docs/vue3">Vue 3</a> (Vite, Nuxt 3, Vuetify 3), <a class="mg-link" href="/docs/vue-usage">Компоненты во Vue</a>'],
+            ])}
+          </div>
+          <div id="fw-vue27" hidden>
+            ${table(['Что', 'Значение'], [
+              ['Копировать', '<code>kit/vue2</code> + <code>kit/vue27</code> и общие папки, шрифты'],
+              ['Подключение', '<code>Vue.use(MGPlugin)</code> и один импорт стилей'],
+              ['Тема и уведомления', 'Composition API встроен в 2.7: <code>useTheme()</code>. Options API: <code>this.$mg</code>'],
+              ['Инструкции', '<a class="mg-link" href="/docs/vue2#v27">Vue 2.7</a>, <a class="mg-link" href="/docs/vue-usage">Компоненты во Vue</a>'],
+            ])}
+          </div>
+          <div id="fw-vue26" hidden>
+            ${table(['Что', 'Значение'], [
+              ['Копировать', '<code>kit/vue2</code> + <code>kit/vue26</code> и общие папки, шрифты'],
+              ['Подключение', '<code>Vue.use(MGPlugin)</code>, для composables ещё <code>@vue/composition-api</code>'],
+              ['Тема и уведомления', 'Options API: <code>this.$mg</code> или <code>mgMixin</code>. Composition API: <code>kit/vue26/composition</code>'],
+              ['Инструкции', '<a class="mg-link" href="/docs/vue2#v26">Vue 2.6</a>, <a class="mg-link" href="/docs/vue-usage">Компоненты во Vue</a>'],
+            ])}
+          </div>
+        </div>
+      </div>
+
       ${H2('chto-vnutri', 'Что входит в кит')}
       ${table(['Часть', 'Где лежит', 'Что делает'], [
         ['Стили', '<code>kit/styles</code>', 'Токены, стекло, база и стили всех компонентов. Обычный CSS, без препроцессоров и Tailwind.'],
         ['Поведение', '<code>kit/runtime</code>', 'Классы компонентов с состоянием: вкладки, выпадающий список, меню, диалог, уведомления. Загружается только в браузере, отдельным куском, при первом обращении.'],
-        ['React-слой', '<code>kit/react</code>', '<code>MGProvider</code>, <code>useTheme</code>, <code>Icon</code>, <code>MGSprite</code>, <code>ThemeScript</code>.'],
+        ['React-слой', '<code>kit/react</code>', '<code>MGProvider</code>, <code>useTheme</code>, <code>Icon</code>, <code>Logo</code>, <code>MGSprite</code>, <code>ThemeScript</code>.'],
+        ['Vue-слой', '<code>kit/vue3</code>, <code>kit/vue27</code>, <code>kit/vue26</code>', 'Плагин, composables <code>useTheme</code>, <code>useToast</code>, объект <code>$mg</code> для Options API, компоненты <code>MgIcon</code>, <code>MgLogo</code>, <code>MgSprite</code>, <code>MgSelect</code>. Берите один адаптер под вашу версию Vue.'],
+        ['Логотипы', '<code>kit/logo</code>', 'Пять вариантов MGC GROUP, один набор контуров для React, Vue и обычного HTML.'],
         ['Типы', '<code>kit/types.ts</code>', 'Темы, плотность, параметры уведомлений, имена иконок, типы событий <code>mg:*</code>.'],
         ['Шрифты', '<code>public/fonts</code>', 'IBM Plex Sans и IBM Plex Mono, латиница и кириллица.'],
       ])}
@@ -217,6 +262,7 @@ D.add({
         ['React', '19', 'Хуки и контекст. Версии 18.x не прогонялись.'],
         ['Next.js', '16, App Router', 'Серверные и клиентские компоненты. Pages Router: см. страницу про Next.js.'],
         ['Vite', '7', 'Шаблон <code>react-ts</code>.'],
+        ['Vue', '3.5, 2.7.16, 2.6.14', 'Options и Composition API. Подробно: <a class="mg-link" href="/docs/vue3">Vue 3</a>, <a class="mg-link" href="/docs/vue2">Vue 2</a>.'],
         ['TypeScript', '5.9, <code>strict</code>', 'Нужна версия 5.0 и новее: в типах используется <code>export type *</code>.'],
         ['Браузеры', 'Chrome и Edge 120+, Safari 17.4+, Firefox 125+', 'Нужен Popover API: на нём работают меню, список, подсказки и уведомления. Без <code>backdrop-filter</code> стекло заменяется плотной заливкой.'],
       ])}
@@ -765,6 +811,18 @@ D.add({
         ['Старые опции остались после смены списка', 'Кит уже подключился к прежнему <code>select</code>', 'Поставьте <code>key</code> на контейнер поля, чтобы пересоздать его целиком.'],
         ['<code>toast</code> ничего не делает на сервере', 'Вызов вне браузера', 'Вызывайте из обработчика или эффекта. На сервере промис отклоняется с понятной ошибкой.'],
         ['В старом браузере не открываются меню, список и уведомления', 'Нет Popover API', 'Нужны Chrome и Edge 120+, Safari 17.4+, Firefox 125+. Запасного режима для этих компонентов нет.'],
+      ])}
+
+      ${H2('vue', 'Vue')}
+      ${table(['Симптом', 'Причина', 'Решение'], [
+        ['Выпадающий список во Vue не обновляется при смене <code>v-model</code> или опций', 'Используется нативный <code>&lt;select data-mg="select"&gt;</code>: кит переносит его в свою обёртку, Vue теряет с ним связь', 'Берите <code>&lt;MgSelect v-model :options&gt;</code>, см. <a class="mg-link" href="/docs/vue-usage#select">Компоненты во Vue</a>.'],
+        ['Vue 2.6: «[vue-composition-api] must call Vue.use(VueCompositionAPI) before using any function»', 'Composables вызваны до регистрации пакета', 'Поставьте <code>Vue.use(VueCompositionAPI)</code> в <code>main.ts</code> до создания корневого экземпляра. Для Options API пакет не нужен.'],
+        ['Vue 2.6: ошибка плагина Vite, «Vue 2.7 is required»', '<code>@vitejs/plugin-vue2</code> версии 2 работает только с Vue 2.7', 'Для 2.6 используйте <code>vite-plugin-vue2</code> с Vite 4 или Vue CLI 5.'],
+        ['Vue 2: <code>aria-pressed="false"</code> пропадает из разметки', 'Vue 2 удаляет атрибут, когда значение <code>false</code>', 'Передавайте строку: <code>:aria-pressed="x ? \'true\' : \'false\'"</code>.'],
+        ['<code>@mg:select</code> не срабатывает', 'Слушатель повешен не на контейнер меню', 'Ставьте <code>@mg:select</code> на элемент с <code>data-mg="menu"</code>.'],
+        ['Cannot find module "vue" в файлах кита (проект в монорепозитории)', 'Кит лежит вне проекта, и Node не находит <code>vue</code>', 'В Vite добавьте <code>resolve.dedupe: [\'vue\']</code>, в <code>tsconfig</code> путь <code>"vue": ["./node_modules/vue"]</code>.'],
+        ['<code>this.$mg</code> подчёркнут в TypeScript', 'Не подключены типы адаптера', 'Импортируйте что-нибудь из <code>@/kit/vue3</code> (или <code>vue27</code>, <code>vue26</code>) в проекте хотя бы один раз: расширение типов подключается вместе с модулем.'],
+        ['Vuetify перебивает типографику и фон', 'Подключён <code>index.css</code> с глобальным сбросом', 'Используйте <code>kit/styles/vuetify.css</code> после стилей Vuetify.'],
       ])}
 
       ${H2('tipy', 'TypeScript')}

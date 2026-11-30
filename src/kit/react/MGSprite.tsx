@@ -1,4 +1,4 @@
-import { SPRITE } from './sprite';
+import { SPRITE } from '../sprite';
 
 /** SVG-спрайт иконок. Подключается один раз, в корневом макете. */
 export function MGSprite() {

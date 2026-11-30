@@ -1,0 +1,65 @@
+/* ==========================================================================
+   MGC Glass · controls.css
+   Спиннер и загрузка, счётчик текстовой области, разделитель, подтверждающий диалог.
+   ========================================================================== */
+
+/* ---------- Спиннер ---------- */
+.mg-spinner{
+  --_s:24px;--_c:var(--mg-ink);display:inline-block;flex:none;width:var(--_s);height:var(--_s);
+  border:2px solid color-mix(in srgb,var(--_c) 22%,transparent);border-top-color:var(--_c);border-radius:50%;
+  animation:mg-spin .75s linear infinite;
+}
+.mg-spinner[data-size="sm"]{--_s:16px;border-width:2px}
+.mg-spinner[data-size="lg"]{--_s:40px;border-width:3px}
+.mg-spinner[data-size="xl"]{--_s:64px;border-width:4px}
+.mg-spinner[data-tone="ok"]{--_c:var(--mg-ok-solid)}
+.mg-spinner[data-tone="err"]{--_c:var(--mg-err-solid)}
+.mg-spinner[data-tone="muted"]{--_c:var(--mg-faint)}
+.mg-spinner[data-tone="inverse"]{--_c:var(--mg-ink-inv)}
+@media (prefers-reduced-motion:reduce){.mg-spinner{animation-duration:2.4s}}
+
+/* Строка статуса: спиннер + подпись */
+.mg-busy{display:inline-flex;align-items:center;gap:var(--mg-s3);color:var(--mg-sub);font-size:var(--mg-fs-md)}
+
+/* ---------- Оверлей загрузки блока ---------- */
+.mg-loading{position:relative}
+.mg-loading__veil{
+  position:absolute;inset:0;z-index:2;display:grid;place-content:center;justify-items:center;gap:var(--mg-s3);
+  border-radius:inherit;color:var(--mg-ink);font-size:var(--mg-fs-md);
+  background:color-mix(in srgb,var(--mg-bg-solid) 58%,transparent);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  opacity:0;visibility:hidden;transition:opacity .24s var(--mg-ease),visibility .24s;
+}
+.mg-loading[data-active]>.mg-loading__veil{opacity:1;visibility:visible}
+.mg-loading[data-active]>:not(.mg-loading__veil){pointer-events:none;user-select:none}
+
+/* ---------- Экран загрузки страницы: знак логотипа в кольце ---------- */
+.mg-loader{position:relative;display:inline-grid;place-items:center;width:var(--_s,88px);height:var(--_s,88px);color:var(--mg-ink)}
+.mg-loader .mg-logo{position:absolute;height:calc(var(--_s,88px) * .4)}
+.mg-loader::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--mg-line);border-top-color:currentColor;animation:mg-spin 1s linear infinite}
+.mg-loader[data-size="sm"]{--_s:48px}
+.mg-loader[data-size="lg"]{--_s:128px}
+.mg-pageloader{position:fixed;inset:0;z-index:var(--mg-z-overlay);display:grid;place-content:center;justify-items:center;gap:var(--mg-s5);background:var(--mg-bg);color:var(--mg-ink)}
+.mg-pageloader[hidden]{display:none}
+.mg-pageloader__text{color:var(--mg-sub);font-size:var(--mg-fs-md)}
+@media (prefers-reduced-motion:reduce){.mg-loader::before{animation-duration:3s}}
+
+/* ---------- Текстовая область: подвал со счётчиком ---------- */
+.mg-field__foot{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--mg-s3)}
+.mg-counter{margin-left:auto;font:500 11.5px var(--mg-mono);color:var(--mg-faint);white-space:nowrap;font-variant-numeric:tabular-nums}
+.mg-counter[data-near]{color:var(--mg-warn)}
+.mg-counter[data-over]{color:var(--mg-err)}
+textarea.mg-input[data-autosize]{resize:none;overflow:hidden}
+
+/* ---------- Разделитель ---------- */
+.mg-divider{display:block;flex:none;height:1px;width:100%;margin:var(--mg-s4) 0;border:0;background:var(--mg-line)}
+.mg-divider[data-orientation="vertical"]{display:inline-block;width:1px;height:1.4em;margin:0 var(--mg-s3);align-self:center;vertical-align:middle}
+.mg-divider[data-strong]{background:var(--mg-line-strong)}
+.mg-divider--label{display:flex;align-items:center;gap:var(--mg-s3);height:auto;background:none;color:var(--mg-faint);font-size:var(--mg-fs-xs);font-weight:500;letter-spacing:.02em}
+.mg-divider--label::before,.mg-divider--label::after{content:"";flex:1;height:1px;background:var(--mg-line)}
+
+/* ---------- Подтверждающий диалог (AlertDialog) ---------- */
+.mg-dialog[role="alertdialog"] .mg-dialog__head{padding-right:24px}
+.mg-dialog__icon{display:grid;place-items:center;width:44px;height:44px;margin-bottom:var(--mg-s3);border-radius:50%;background:var(--mg-field);border:1px solid var(--mg-line);color:var(--mg-ink);font-size:1.3em}
+.mg-dialog__icon[data-tone="err"]{color:var(--mg-err);background:color-mix(in srgb,var(--mg-err-solid) 14%,transparent);border-color:color-mix(in srgb,var(--mg-err-solid) 35%,transparent)}
+.mg-dialog__icon[data-tone="warn"]{color:var(--mg-warn);background:color-mix(in srgb,var(--mg-warn) 14%,transparent);border-color:color-mix(in srgb,var(--mg-warn) 35%,transparent)}

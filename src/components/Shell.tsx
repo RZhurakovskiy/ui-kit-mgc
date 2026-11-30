@@ -4,6 +4,7 @@ import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { DOCS } from '@/registry';
+import { Logo } from '@/kit';
 import { ThemeMenu } from './ThemeMenu';
 import { Palette } from './Palette';
 import { Toc } from './Toc';
@@ -85,7 +86,8 @@ export function Shell({ children }: { children: ReactNode }) {
           <Icon name="menu" />
         </button>
         <Link className="dx-brand" href="/" aria-label="MGC Glass — на главную">
-          <i className="dx-slash" />MGC Glass <small>v0.1</small>
+          <Logo variant="horizontal" height={18} />
+          <span className="dx-brand__name">Glass</span> <small>v0.1</small>
         </Link>
         <nav className="dx-nav" aria-label="Основная навигация">
           {NAV.map((n) => (

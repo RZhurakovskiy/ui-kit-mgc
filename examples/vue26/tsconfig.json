@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "paths": {
+      "@/kit/*": ["../../src/kit/*"],
+      "vue": ["./node_modules/vue"],
+      "vue/*": ["./node_modules/vue/*"],
+      "@vue/composition-api": ["./node_modules/@vue/composition-api"]
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.vue", "../../src/kit/vue2/**/*.ts", "../../src/kit/vue26/**/*.ts", "../../src/kit/types.ts"],
+  "vueCompilerOptions": { "target": 2 }
+}

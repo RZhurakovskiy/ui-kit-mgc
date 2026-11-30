@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MGC Glass · Vue 2.6</title>
+    <!-- Тема и плотность до первой отрисовки: без вспышки. Тот же код, что THEME_SCRIPT из кита. -->
+    <script>
+      (function(){var r=document.documentElement,t='system',d=null;
+      try{t=localStorage.getItem('mg:theme')||'system';d=localStorage.getItem('mg:density');}catch(e){}
+      if(t!=='light'&&t!=='dark')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';
+      r.dataset.theme=t;if(d)r.dataset.density=d;})();
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+/* ==========================================================================
+   MGC Glass · base-lite.css — то, что нужно компонентам, без глобального сброса.
+   Для проектов, где reset уже есть: Vuetify, Bootstrap, Element. См. vuetify.css.
+   ========================================================================== */
+
+/* Фокус: единое кольцо для элементов кита */
+.mg-glass-1:focus-visible,
+[class*="mg-"]:where(a,button,input,select,textarea,summary,[tabindex],[role="button"],[role="tab"],[role="menuitem"],[role="option"]):focus-visible{
+  outline:2px solid var(--mg-focus);outline-offset:2px;
+}
+
+/* Иконки: один штрих, один вес */
+.mg-ic{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;display:block}
+/* Скрытие и служебные классы */
+[hidden]{display:none!important}
+.mg-sr{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0}
+.mg-mono{font-family:var(--mg-mono);font-size:.93em;letter-spacing:0}
+.mg-sub{color:var(--mg-sub)}
+.mg-row{display:flex;align-items:center;gap:var(--mg-s3);flex-wrap:wrap}
+.mg-stack{display:flex;flex-direction:column;gap:var(--mg-s3)}
+.mg-grow{flex:1 1 0;min-width:0}
+.mg-between{justify-content:space-between}
+
+/* Компоненты кита сами задают свои размеры, поэтому border-box нужен только им */
+[class^="mg-"],[class*=" mg-"],[class^="mg-"]::before,[class*=" mg-"]::before,[class^="mg-"]::after,[class*=" mg-"]::after{box-sizing:border-box}
+button[class*="mg-"],input[class*="mg-"],select[class*="mg-"],textarea[class*="mg-"]{font:inherit;color:inherit;letter-spacing:inherit}
+
+@media (prefers-reduced-motion:reduce){
+  [class*="mg-"],[class*="mg-"]::before,[class*="mg-"]::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}

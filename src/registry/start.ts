@@ -1,6 +1,7 @@
 // @ts-nocheck
 import { DOCS as D } from './registry';
 import { ic, esc } from '../kit/util';
+import { logoSvg } from '../kit/logo/logo';
 /* Начало работы: введение, установка, токены, темизация */
   const H2 = (id, t) => `<h2 id="${id}"><a class="dx-anchor" href="#" data-to="${id}">${t}</a></h2>`;
 
@@ -12,6 +13,7 @@ import { ic, esc } from '../kit/util';
       const blocks = D.pages.filter((p) => p.type === 'block').length;
       return `
       <div class="dx-hero">
+        <div class="dx-hero__logo">${logoSvg('horizontal', { height: 40 })}</div>
         <h1>MGC Glass</h1>
         <p class="dx-lead">Интерфейсы для цеха со стеклянной глубиной в духе Apple и читаемостью промышленного терминала. Стили и поведение кита работают на любой странице, документация собрана на Next.js.</p>
         <div class="dx-cta">
@@ -50,7 +52,7 @@ import { ic, esc } from '../kit/util';
         ${H2('printsipy', 'Принципы')}
         <dl class="dx-defs">
           <div><dt>Стекло с причиной</dt><dd>Размытие и блики только на контейнерах и оверлеях. Внутри таблиц и форм контраст максимальный, текст всегда читается.</dd></div>
-          <div><dt>Красный значит тревога</dt><dd>Фирменный красный живёт в слэш-маркере бренда. Действия нейтральные, чтобы красный в цеху всегда означал аварию.</dd></div>
+          <div><dt>Красный значит тревога</dt><dd>Фирменный красный остаётся у знака бренда, остальные действия нейтральные, чтобы красный в цеху всегда означал аварию.</dd></div>
           <div><dt>Читается в цеху</dt><dd>Две темы, светлая и тёмная, плюс «Системная»: следует за настройкой ОС. Три плотности, включая терминальную для перчаток.</dd></div>
           <div><dt>Готов к пакету</dt><dd>Классовый JS без зависимостей и CSS на токенах. Имена <code>mg-*</code> и <code>--mg-*</code> уже такие, как будут в npm-пакете.</dd></div>
         </dl>
@@ -80,7 +82,7 @@ import { ic, esc } from '../kit/util';
         ${H2('tsvet', 'Цвет')}
         <h3 id="neutral">Нейтрали</h3><div class="dx-swatches">${NEUTRAL.map((n) => sw(n)).join('')}</div>
         <h3 id="brand">Палитра MGC</h3><div class="dx-swatches">${BRAND.map((n) => sw(n)).join('')}</div>
-        <p>Красный <code>--mg-red</code> используется только в бренд-маркере. Для ошибок и аварий есть отдельный семантический токен.</p>
+        <p>Красный <code>--mg-red</code> используется только у знака бренда (<a class="mg-link" href="/docs/logo">логотип</a>). Для ошибок и аварий есть отдельный семантический токен.</p>
         <h3 id="semantic">Семантика</h3>
         <p>Меняется вместе с темой, поэтому значение подставляется по текущей теме.</p>
         <div class="dx-swatches">${SEM.map(([n, l]) => sw(n, l)).join('')}</div>

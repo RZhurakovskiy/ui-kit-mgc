@@ -1,0 +1,12 @@
+/* ==========================================================================
+   MGC Glass · logo.css
+   Логотип MGC GROUP. Заливка currentColor: цвет задаёт `color` родителя.
+   ========================================================================== */
+.mg-logo{display:block;flex:none;width:auto;height:var(--mg-logo-h,24px);max-width:100%;color:inherit;overflow:visible}
+.mg-logo--brand{color:var(--mg-red)}
+.mg-logo--white{color:#fff}
+.mg-logo--black{color:#111}
+.mg-logo--sm{--mg-logo-h:20px}
+.mg-logo--md{--mg-logo-h:28px}
+.mg-logo--lg{--mg-logo-h:40px}
+.mg-logo--xl{--mg-logo-h:64px}

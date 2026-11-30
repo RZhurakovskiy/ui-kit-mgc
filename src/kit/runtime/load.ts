@@ -10,6 +10,8 @@ export function loadMG(): Promise<MGRuntime> {
   if (!ready) {
     ready = import('./core')
       .then(() => import('./components'))
+      .then(() => import('./extra'))
+      .then(() => import('./wave2'))
       .then(() => window.MG as MGRuntime);
   }
   return ready;

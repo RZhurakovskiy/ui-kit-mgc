@@ -36,6 +36,12 @@
     ".next/dev/types/**/*.ts"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    "**/node_modules",
+    "examples",
+    "src/kit/vue2",
+    "src/kit/vue26",
+    "src/kit/vue27",
+    "src/kit/vue3"
   ]
 }

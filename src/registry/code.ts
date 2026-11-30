@@ -1,7 +1,7 @@
 /* Блоки кода для страниц документации: лёгкая подсветка без зависимостей. */
 import { esc, ic } from '../kit/util';
 
-type Lang = 'tsx' | 'ts' | 'js' | 'json' | 'bash' | 'css' | 'html' | 'text';
+type Lang = 'tsx' | 'ts' | 'js' | 'json' | 'bash' | 'css' | 'html' | 'vue' | 'text';
 type Rule = [cls: string, re: RegExp];
 
 const STR = /'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"|`(?:\\.|[^`\\])*`/y;
@@ -19,6 +19,14 @@ const RULES: Record<Lang, Rule[]> = {
     ['attr', /\b[a-zA-Z][\w:-]*(?==)/y],
   ],
   js: [['com', /\/\/[^\n]*|\/\*[\s\S]*?\*\//y], ['str', STR], ['kw', KW], ['num', NUM]],
+  vue: [
+    ['com', /<!--[\s\S]*?-->|\/\/[^\n]*/y],
+    ['str', STR],
+    ['tag', /<\/?[A-Za-z][\w.-]*/y],
+    ['kw', KW],
+    ['num', NUM],
+    ['attr', /[:@#]?\b[a-zA-Z][\w:.-]*(?==)/y],
+  ],
   json: [['attr', /"(?:\\.|[^"\\\n])*"(?=\s*:)/y], ['str', STR], ['kw', /\b(?:true|false|null)\b/y], ['num', NUM]],
   bash: [['com', /#[^\n]*/y], ['str', STR], ['attr', /(?<=\s)--?[a-zA-Z][\w-]*/y], ['kw', /\b(?:npm|npx|pnpm|yarn|cd|mkdir|cp|git)\b/y]],
   css: [['com', /\/\*[\s\S]*?\*\//y], ['str', STR], ['kw', /@[\w-]+/y], ['attr', /--?[a-zA-Z][\w-]*(?=\s*:)/y], ['num', NUM]],

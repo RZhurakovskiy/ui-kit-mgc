@@ -2,9 +2,13 @@
 import { DOCS } from './registry';
 import './start';
 import './install';
+import './vue';
+import './logo';
 import './components-actions-forms';
 import './components-data';
 import './components-nav-overlays';
+import './components-app';
+import './components-wave2';
 import './blocks';
 import './stubs';
 

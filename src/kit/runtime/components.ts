@@ -145,6 +145,7 @@
       });
       if (this.search) this.search.addEventListener('input', () => { this.render(this.search.value.trim().toLowerCase()); this.setActive(0); });
       n.addEventListener('change', () => this.sync());
+      n.addEventListener('mg:resync', () => this.sync()); // обёртки Vue меняют опции снаружи
       this.sync();
     }
     sync() {
