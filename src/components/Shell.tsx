@@ -14,7 +14,7 @@ const Icon = ({ name }: { name: string }) => (
 );
 
 const NAV = [
-  { key: 'docs', href: '/docs/introduction', label: 'Документация' },
+  { key: 'docs', href: '/', label: 'Документация' },
   { key: 'components', href: '/components/button', label: 'Компоненты' },
   { key: 'blocks', href: '/blocks', label: 'Блоки' },
   { key: 'examples', href: '/examples', label: 'Примеры' },
@@ -35,7 +35,6 @@ export function Shell({ children }: { children: ReactNode }) {
   const [sideOpen, setSideOpen] = useState(false);
   const openPalette = useRef<(() => void) | null>(null);
   const section = sectionOf(pathname);
-  const landing = pathname === '/';
 
   // закрываем мобильное меню при переходе
   useEffect(() => setSideOpen(false), [pathname]);
@@ -79,20 +78,7 @@ export function Shell({ children }: { children: ReactNode }) {
   DOCS.sorted().filter((p) => !p.skipNav).forEach((p) => (groups[p.group] = groups[p.group] || []).push(p));
 
   return (
-    <div className="dx-app" data-shell={landing ? 'landing' : 'docs'}>
-      {landing ? (
-        <header className="ln-bar">
-          <Link className="dx-brand" href="/" aria-label="MGC Glass — на главную">
-            <Logo variant="mark" height={22} className="mg-logo--brand" />
-            <span className="dx-brand__name">Glass</span>
-          </Link>
-          <nav className="ln-bar__nav" aria-label="Основная навигация">
-            <Link href="/docs/introduction">Документация</Link>
-            <Link href="/components/button">Компоненты</Link>
-          </nav>
-          <div className="dx-top__end"><ThemeMenu /></div>
-        </header>
-      ) : (
+    <>
       <header className="dx-top mg-glass-1">
         <button className="mg-btn mg-btn--ghost mg-btn--icon dx-burger" id="dx-burger" type="button" aria-label="Меню навигации" onClick={() => setSideOpen((v) => !v)}>
           <Icon name="menu" />
@@ -113,10 +99,9 @@ export function Shell({ children }: { children: ReactNode }) {
           <ThemeMenu />
         </div>
       </header>
-      )}
 
       <div className="dx-shell">
-        {!landing && <aside className="dx-side" id="dx-side" aria-label="Разделы документации" {...(sideOpen ? { 'data-open': '' } : {})}>
+        <aside className="dx-side" id="dx-side" aria-label="Разделы документации" {...(sideOpen ? { 'data-open': '' } : {})}>
           {DOCS.order.filter((g) => groups[g]).map((g) => (
             <Fragment key={g}>
               <h2>{g}</h2>
@@ -128,12 +113,12 @@ export function Shell({ children }: { children: ReactNode }) {
               ))}
             </Fragment>
           ))}
-        </aside>}
+        </aside>
         <main className="dx-main">{children}</main>
-        {!landing && <Toc />}
+        <Toc />
       </div>
 
       <Palette openRef={openPalette} />
-    </div>
+    </>
   );
 }
