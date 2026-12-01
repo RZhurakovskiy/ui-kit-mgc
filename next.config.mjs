@@ -5,8 +5,7 @@ const repo = '/ui-kit-mgc';
 
 const nextConfig = {
   reactStrictMode: true,
-  // Страницы *.demo.tsx входят в локальную сборку, а сайт документации их пропускает.
-  pageExtensions: pages ? ['tsx', 'ts', 'jsx', 'js'] : ['demo.tsx', 'tsx', 'ts', 'jsx', 'js'],
+  env: { NEXT_PUBLIC_ANDON_LOCAL_BUILD: docker && !pages ? '1' : '0' },
   ...(pages
     ? {
         output: 'export',
