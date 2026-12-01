@@ -1,5 +1,9 @@
 import { PageView } from '@/components/PageView';
+import { Shell } from '@/components/Shell';
 
 export default function NotFound() {
-  return <PageView route="/__not-found" />;
+  return <>
+    <a className="mg-sr" href="#dx-page">К содержимому</a>
+    <Shell><PageView route="/__not-found" /></Shell>
+  </>;
 }

@@ -6,7 +6,6 @@ import '@/styles/docs.css';
 
 import { MGSprite } from '@/kit/react/MGSprite';
 import { ThemeScript } from '@/kit/react/ThemeScript';
-import { Shell } from '@/components/Shell';
 
 export const metadata: Metadata = {
   title: { default: 'MGC-UI · набор для MES', template: '%s · MGC-UI' },
@@ -26,8 +25,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <MGSprite />
         <div className="mg-backdrop" aria-hidden="true"><i /><i /><i /></div>
-        <a className="mg-sr" href="#dx-page">К содержимому</a>
-        <Shell>{children}</Shell>
+        {children}
       </body>
     </html>
   );

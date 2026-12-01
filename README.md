@@ -10,6 +10,19 @@ npm run dev      # http://localhost:3000
 npm run build    # статическая сборка, все страницы генерируются заранее
 ```
 
+## Демо Андона через Docker
+
+Сначала запустите старый Андон на `127.0.0.1:8082` по инструкции из репозитория [aspm](https://github.com/RZhurakovskiy/aspm). Из корня MGC‑UI соберите и запустите контейнер презентации.
+
+```bash
+docker build --platform linux/amd64 -f Dockerfile.demo -t andon-mgc-demo .
+docker run -d --pull=never --name andon-mgc-demo -p 127.0.0.1:8083:80 andon-mgc-demo
+```
+
+Откройте [новый Андон](http://127.0.0.1:8083/demo/andon/). Моки входят в образ. Для повторного показа запустите созданный контейнер командой `docker start andon-mgc-demo`. Сборка документации для GitHub Pages исключает маршрут демо и его данные.
+
+Файл `src/app/demo/andon/andonDemoData.js` скопирован из `src/mock-data/andonDemoData.js` в aspm. При обновлении набора используйте тот же исходный файл в обоих репозиториях.
+
 ## Публикация на Vercel
 
 1. Залейте репозиторий на GitHub, GitLab или Bitbucket.
